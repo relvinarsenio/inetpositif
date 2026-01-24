@@ -16,7 +16,19 @@
   let currentYear = new Date().getFullYear();
 
   onMount(() => {
-    blockedDomain = window.location.hostname;
+    const params = new URLSearchParams(window.location.search);
+    const siteUri = params.get('cf_site_uri');
+
+    if (siteUri) {
+      try {
+        blockedDomain = new URL(siteUri).hostname;
+      } catch (e) {
+        blockedDomain = siteUri;
+      }
+    } else {
+      blockedDomain = window.location.hostname;
+    }
+
     currentDate = new Date().toLocaleString('id-ID', {
       weekday: 'long',
       year: 'numeric',
