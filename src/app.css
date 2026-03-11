@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-red: #CE1126;
+    --brand-dark-red: #8B0D1A;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --border: #e5e7eb;
+    
+    --button-bg: #111827;
+    --button-text: #ffffff;
+    --button-hover-bg: #000000;
+    --dot-color: #9ca3af;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --brand-red: #E8384F;
+      --brand-dark-red: #7A0C17;
+      --text-main: #ededed;
+      --text-muted: #d4d4d8;
+      --border: #262626;
+      
+      --button-bg: #ef4444;
+      --button-text: #ffffff;
+      --button-hover-bg: #dc2626;
+      --dot-color: #52525b;
+    }
+  }
+}

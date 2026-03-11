@@ -1,8 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 600" width="64" height="64" role="img" aria-label="Logo Kementerian Komunikasi dan Digital">
-  <path d="M256 16L32 112v160c0 142.97 134.77 260 224 295 89.23-35 224-152.03 224-295V112L256 16z" fill="#d93025" />
-  <path d="M256 64L80 144v144c0 99.41 100.81 168 176 192 75.19-24 176-92.59 176-192V144L256 64z" fill="#ea4335" />
-  <path d="M216 200v160" stroke="white" stroke-width="38" stroke-linecap="round" />
-  <path d="M296 200H136" stroke="white" stroke-width="38" stroke-linecap="round" />
-  <path d="M336 232v96" stroke="white" stroke-width="26" stroke-linecap="round" />
-  <path d="M288 280h96" stroke="white" stroke-width="26" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="gradOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8384F" />
+      <stop offset="100%" stop-color="#CE1126" />
+    </linearGradient>
+    <linearGradient id="gradInnerLighter" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff8a80" /> <stop offset="100%" stop-color="#CE1126" /> </linearGradient>
+    <filter id="shadow3D" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <filter id="shadowInner" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.25" />
+    </filter>
+    <filter id="shadowText" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  
+  <path d="M256 16L32 112v160c0 142.97 134.77 260 224 295 89.23-35 224-152.03 224-295V112L256 16z" fill="url(#gradOuter)" filter="url(#shadow3D)" />
+  
+  <path d="M256 64L80 144v144c0 99.41 100.81 168 176 192 75.19-24 176-92.59 176-192V144L256 64z" fill="url(#gradInnerLighter)" filter="url(#shadowInner)" />
+  
+  <g filter="url(#shadowText)" fill="#ffffff">
+    <path d="M140 200h152v32h-60v128h-32V232h-60z" />
+    <path d="M324 240h24v36h36v24h-36v36h-24v-36h-36v-24h36z" />
+  </g>
 </svg>

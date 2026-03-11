@@ -1,23 +1,26 @@
 <script>
-  import { onMount } from 'svelte';
-  import { 
-    ShieldAlert, 
-    Dices, 
-    Fish, 
-    Copyright, 
-    Siren, 
-    Ban,
-    ChevronLeft,
-    Globe
-  } from 'lucide-svelte';
+  import { onMount } from "svelte";
+  import { fly } from 'svelte/transition';
+  import ChevronLeft from "lucide-svelte/icons/chevron-left";
+  import Ban from "lucide-svelte/icons/ban";
+  
+  import BrandSidebar from "./lib/components/BrandSidebar.svelte";
+  import ViolationCategories from "./lib/components/ViolationCategories.svelte";
+  import LegalBasis from "./lib/components/LegalBasis.svelte";
+  import AppFooter from "./lib/components/AppFooter.svelte";
 
-  let currentDate = "";
-  let blockedDomain = "";
-  let currentYear = new Date().getFullYear();
+  let currentDate = $state("");
+  let blockedDomain = $state("");
+  const currentYear = new Date().getFullYear();
 
   onMount(() => {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     const params = new URLSearchParams(window.location.search);
-    const siteUri = params.get('cf_site_uri');
+    const siteUri = params.get("cf_site_uri");
 
     if (siteUri) {
       try {
@@ -29,24 +32,30 @@
       blockedDomain = window.location.hostname;
     }
 
-    currentDate = new Date().toLocaleString('id-ID', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+    currentDate = new Date().toLocaleString("id-ID", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   });
 </script>
 
 <svelte:head>
-  <meta charset="UTF-8" />
-  <meta name="description"
-    content="Halaman blokir Internet Positif dari Kementerian Komunikasi dan Digital Republik Indonesia. Situs ini diblokir karena melanggar peraturan perundang-undangan di Indonesia." />
-  <meta name="keywords"
-    content="Internet Positif, Trust+, Komdigi, blokir situs, konten negatif, pemblokiran, UU ITE, Indonesia, keamanan internet, filter konten, konten terlarang, Trust Positif" />
-  <meta name="author" content="Kementerian Komunikasi dan Digital Republik Indonesia" />
+  <meta
+    name="description"
+    content="Halaman blokir Internet Positif dari Kementerian Komunikasi dan Digital Republik Indonesia. Situs ini diblokir karena melanggar peraturan perundang-undangan di Indonesia."
+  />
+  <meta
+    name="keywords"
+    content="Internet Positif, Trust+, Komdigi, blokir situs, konten negatif, pemblokiran, UU ITE, Indonesia, keamanan internet, filter konten, konten terlarang, Trust Positif"
+  />
+  <meta
+    name="author"
+    content="Kementerian Komunikasi dan Digital Republik Indonesia"
+  />
   <meta name="language" content="id" />
   <meta name="geo.country" content="id" />
   <meta name="geo.region" content="id_ID" />
@@ -56,27 +65,42 @@
   <meta name="google" content="notranslate" />
   <meta name="rating" content="general" />
   <meta name="revisit-after" content="7 days" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#d93025" />
-  <meta property="og:title" content="Internet Positif - Akses Dibatasi | Komdigi Trust+ Filtering System" />
-  <meta property="og:description"
-    content="Situs ini tidak dapat diakses karena termasuk dalam kategori yang dilarang berdasarkan peraturan di Indonesia." />
+  <meta
+    property="og:title"
+    content="Internet Positif - Akses Dibatasi | Komdigi Trust+ Filtering System"
+  />
+  <meta
+    property="og:description"
+    content="Situs ini tidak dapat diakses karena termasuk dalam kategori yang dilarang berdasarkan peraturan di Indonesia."
+  />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trustpositif.komdigi.go.id/blocked" />
-  <meta property="og:image" content="https://trustpositif.komdigi.go.id/og-image.jpg" />
+  <meta
+    property="og:url"
+    content="https://trustpositif.komdigi.go.id/blocked"
+  />
+  <meta
+    property="og:image"
+    content="https://trustpositif.komdigi.go.id/og-image.jpg"
+  />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Internet Positif" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Internet Positif - Akses Dibatasi" />
-  <meta name="twitter:description"
-    content="Situs ini tidak dapat diakses karena termasuk dalam kategori yang dilarang berdasarkan peraturan di Indonesia." />
-  <meta name="twitter:image" content="https://trustpositif.komdigi.go.id/twitter-image.jpg" />
+  <meta
+    name="twitter:description"
+    content="Situs ini tidak dapat diakses karena termasuk dalam kategori yang dilarang berdasarkan peraturan di Indonesia."
+  />
+  <meta
+    name="twitter:image"
+    content="https://trustpositif.komdigi.go.id/twitter-image.jpg"
+  />
   <link rel="canonical" href="https://trustpositif.komdigi.go.id" />
-  <title>Internet Positif - Akses Dibatasi | Komdigi Trust+ Filtering System</title>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title
+    >Internet Positif - Akses Dibatasi | Komdigi Trust+ Filtering System</title
+  >
   {@html `<script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,548 +117,62 @@
     </script>`}
 </svelte:head>
 
-<div class="page-wrapper">
-  <div class="split-card">
-    <aside class="brand-sidebar">
-      <div class="brand-content">
-        <div class="brand-heading">
-          <div class="shield-container">
-            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="M12 8v4"></path>
-              <path d="M12 16h.01"></path>
-            </svg>
-          </div>
-          <h1>INTERNET<br>POSITIF</h1>
-        </div>
-        <div class="divider"></div>
-        <div class="subtitle">TRUST+ FILTERING SYSTEM</div>
-      </div>
-      
-      <div class="sidebar-pattern"></div>
-    </aside>
+<div class="min-h-screen flex items-center justify-center p-[20px] bg-[#e2e8f0] dark:bg-[#0f172a] relative overflow-hidden">
+  <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-(--brand-red) opacity-[0.25] dark:opacity-[0.15] blur-[100px] pointer-events-none md:w-[35vw] md:h-[35vw]"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-600 opacity-[0.2] dark:opacity-10 blur-[100px] pointer-events-none md:w-[35vw] md:h-[35vw]"></div>
 
-    <main class="main-content">
-      <div class="content-header">
-        <div class="status-badge">
+  <div
+    in:fly={{ y: 30, duration: 600, delay: 100 }}
+    class="relative flex flex-col bg-white/60 dark:bg-black/40 backdrop-blur-2xl border border-white/60 dark:border-white/5 w-full max-w-[1100px] rounded-[24px] overflow-hidden shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] md:flex-row md:min-h-[650px] z-10"
+  >
+    <BrandSidebar />
+
+    <main class="flex-1 flex flex-col p-[30px] md:p-[50px] md:overflow-y-auto">
+      <div class="mb-[30px] text-center md:text-left">
+        <div
+          class="inline-flex items-center gap-[6px] bg-white/60 dark:bg-black/40 backdrop-blur-md text-(--brand-red) px-[12px] py-[6px] rounded-[100px] text-[13px] font-[600] mb-[16px] border border-white/60 dark:border-white/10 shadow-sm"
+        >
           <Ban size={16} />
           <span>Akses Dibatasi</span>
         </div>
-        <div class="domain-info">
-          <h2>{blockedDomain}</h2>
+        <div>
+          <h2
+            class="text-[24px] font-[700] text-(--text-main) mb-[12px] break-all"
+          >
+            {blockedDomain}
+          </h2>
         </div>
-        <p class="alert-text">
-          Situs ini tidak dapat diakses karena terindikasi mengandung konten yang melanggar peraturan perundang-undangan di Indonesia.
+        <p
+          class="text-(--text-muted) text-[15px] max-w-[600px] mx-auto m-0 md:max-w-none md:mx-0"
+        >
+          Situs ini tidak dapat diakses karena terindikasi mengandung konten
+          yang melanggar peraturan perundang-undangan di Indonesia.
         </p>
       </div>
 
-      <div class="section-label">Kategori Pelanggaran</div>
-      <div class="violation-grid">
-        <div class="violation-card">
-          <ShieldAlert size={24} />
-          <span>Pornografi</span>
-        </div>
-        <div class="violation-card">
-          <Dices size={24} />
-          <span>Perjudian</span>
-        </div>
-        <div class="violation-card">
-          <Fish size={24} />
-          <span>Phishing</span>
-        </div>
-        <div class="violation-card">
-          <Copyright size={24} />
-          <span>Hak Cipta</span>
-        </div>
-        <div class="violation-card">
-          <Siren size={24} />
-          <span>Radikalisme</span>
-        </div>
-        <div class="violation-card">
-          <Ban size={24} />
-          <span>SARA/Hoaks</span>
-        </div>
-      </div>
+      <ViolationCategories />
+      <LegalBasis />
 
-      <div class="section-label">Dasar Hukum</div>
-      <div class="legal-list">
-        <div class="legal-item">
-          <Globe size={18} class="legal-icon" />
-          <div class="legal-text">
-            <strong>UU No. 19 Tahun 2016</strong>
-            <p>Perubahan Atas UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik</p>
-            <p class="legal-desc">Pasal 27-29: Larangan atas konten melanggar kesusilaan, perjudian, pencemaran nama baik, ancaman, hoaks, ujaran kebencian dan SARA diatur secara terpisah dalam Pasal 27, 28, dan 29 UU No. 19 Tahun 2016.</p>
-          </div>
-        </div>
-        <div class="legal-item">
-          <Globe size={18} class="legal-icon" />
-          <div class="legal-text">
-            <strong>Peraturan Menteri Kominfo No. 5 Tahun 2020</strong>
-            <p>Tentang Penyelenggara Sistem Elektronik Lingkup Privat</p>
-            <p class="legal-desc">Mengatur kewajiban untuk memblokir konten negatif dan melawan hukum dalam sistem elektronik.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="action-area">
-        <div class="time-info">
+      <div
+        class="flex flex-col items-center gap-[20px] mt-auto pt-[20px] border-t border-(--border)/50 md:flex-row md:justify-between"
+      >
+        <div
+          class="flex flex-col items-center text-[13px] text-(--text-muted) md:items-start"
+        >
           <small>Waktu Pemblokiran:</small>
           <span>{currentDate}</span>
         </div>
-        <button on:click={() => history.back()} class="back-button">
+        <button
+          onclick={() => history.back()}
+          aria-label="Kembali ke halaman sebelumnya"
+          class="inline-flex items-center justify-center gap-[8px] bg-(--button-bg) text-(--button-text) px-[28px] py-[12px] pl-[20px] rounded-[100px] font-[600] text-[14px] border-none cursor-pointer transition-all duration-200 w-full hover:bg-(--button-hover-bg) hover:-translate-y-[1px] md:w-auto"
+        >
           <ChevronLeft size={18} />
           Kembali
         </button>
       </div>
 
-      <footer class="content-footer">
-        <div class="kominfo-brand">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 600" width="24" height="24">
-            <path d="M256 16L32 112v160c0 142.97 134.77 260 224 295 89.23-35 224-152.03 224-295V112L256 16z" fill="#d93025" />
-            <path d="M256 64L80 144v144c0 99.41 100.81 168 176 192 75.19-24 176-92.59 176-192V144L256 64z" fill="#ea4335" />
-            <path d="M216 200v160" stroke="white" stroke-width="38" stroke-linecap="round" />
-            <path d="M296 200H136" stroke="white" stroke-width="38" stroke-linecap="round" />
-            <path d="M336 232v96" stroke="white" stroke-width="26" stroke-linecap="round" />
-            <path d="M288 280h96" stroke="white" stroke-width="26" stroke-linecap="round" />
-          </svg>
-          <span>&copy; {currentYear} Kementerian Komunikasi dan Digital RI</span>
-        </div>
-        <div class="footer-links">
-          <a href="https://www.komdigi.go.id" target="_blank">www.komdigi.go.id</a>
-          <span class="dot">•</span>
-          <a href="https://trustpositif.komdigi.go.id" target="_blank">Internet Positif</a>
-          <span class="dot">•</span>
-          <a href="https://aduankonten.id" target="_blank" class="report">Aduan Konten</a>
-        </div>
-      </footer>
+      <AppFooter {currentYear} />
     </main>
   </div>
 </div>
-
-<style>
-  :root {
-    --brand-red: #d93025;
-    --brand-dark-red: #b71c1c;
-    --text-main: #111827;
-    --text-muted: #4b5563;
-    --bg-page: #f3f4f6;
-    --surface: #ffffff;
-    --border: #e5e7eb;
-    
-    --badge-bg: #fee2e2;
-    --badge-text: #991b1b;
-    --surface-muted: #f9fafb;
-    --surface-hover: #ffffff;
-    --button-bg: #111827;
-    --button-text: #ffffff;
-    --button-hover-bg: #000000;
-    --dot-color: #9ca3af;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --brand-red: #ef4444;
-      --text-main: #ededed;
-      --text-muted: #d4d4d8;
-      --bg-page: #000000;
-      --surface: #0a0a0a;
-      --border: #262626;
-      
-      --badge-bg: #450a0a;
-      --badge-text: #fca5a5;
-      --surface-muted: #171717;
-      --surface-hover: #262626;
-      --button-bg: #ef4444;
-      --button-text: #ffffff;
-      --button-hover-bg: #dc2626;
-      --dot-color: #52525b;
-    }
-  }
-
-  :global(*) {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  :global(body) {
-    font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    line-height: 1.5;
-  }
-
-  .page-wrapper {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-
-  .split-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    width: 100%;
-    max-width: 1100px;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-  }
-
-  .brand-sidebar {
-    background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-dark-red) 100%);
-    color: white;
-    padding: 40px 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .brand-sidebar::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, transparent 20%),
-                      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 20%);
-    pointer-events: none;
-  }
-
-  .shield-container {
-    margin: 0;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
-  }
-
-  .brand-heading {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .brand-sidebar h1 {
-    font-size: 32px;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0;
-  }
-
-  .divider {
-    width: 40px;
-    height: 4px;
-    background: rgba(255,255,255,0.3);
-    border-radius: 2px;
-    margin-bottom: 20px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    opacity: 0.9;
-  }
-
-  .main-content {
-    padding: 30px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .content-header {
-    margin-bottom: 30px;
-    text-align: center;
-  }
-
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--badge-bg);
-    color: var(--badge-text);
-    padding: 6px 12px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-
-  .domain-info h2 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 12px;
-    word-break: break-all;
-  }
-
-  .alert-text {
-    color: var(--text-muted);
-    font-size: 15px;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .section-label {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-  }
-
-  .violation-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 30px;
-  }
-
-  .violation-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    background: var(--surface-muted);
-    border-radius: 12px;
-    border: 1px solid transparent;
-    transition: all 0.2s;
-    text-align: center;
-    gap: 8px;
-  }
-
-  .violation-card:hover {
-    background: var(--surface-hover);
-    border-color: var(--border);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    transform: translateY(-2px);
-  }
-
-  .violation-card :global(svg) {
-    color: var(--brand-red);
-  }
-
-  .violation-card span {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-main);
-  }
-
-  .legal-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 30px;
-  }
-
-  .legal-item {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px;
-    background: var(--surface-muted);
-    border-radius: 12px;
-  }
-
-  .legal-item :global(.legal-icon) {
-    color: var(--brand-red);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .legal-text strong {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 2px;
-    color: var(--text-main);
-  }
-
-  .legal-text p {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .legal-text .legal-desc {
-    margin-top: 6px;
-    opacity: 0.8;
-    line-height: 1.5;
-  }
-
-  .action-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-
-  .time-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  .back-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--button-bg);
-    color: var(--button-text);
-    padding: 12px 28px 12px 20px;
-    border-radius: 100px;
-    font-weight: 600;
-    font-size: 14px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    width: 100%;
-    justify-content: center;
-  }
-
-  .back-button:hover {
-    background: var(--button-hover-bg);
-    transform: translateY(-1px);
-  }
-
-  .content-footer {
-    margin-top: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    font-size: 12px;
-    color: var(--text-muted);
-    padding-top: 10px;
-    text-align: center;
-  }
-
-  .kominfo-brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-weight: 600;
-    text-align: center;
-    line-height: 1.4;
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .footer-links {
-    display: flex;
-    gap: 8px 16px;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .footer-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .footer-links a:hover {
-    color: var(--brand-red);
-  }
-
-  .footer-links a.report {
-    color: var(--brand-red);
-    font-weight: 600;
-  }
-
-  .dot {
-    color: var(--dot-color);
-  }
-
-  @media (min-width: 768px) {
-    .split-card {
-      flex-direction: row;
-      min-height: 650px;
-    }
-
-    .brand-sidebar {
-      flex: 0 0 35%;
-      min-width: 320px;
-      text-align: left;
-      align-items: flex-start;
-      padding: 60px 40px;
-    }
-
-    .brand-sidebar h1 {
-      font-size: 42px;
-    }
-
-    .brand-heading {
-      flex-direction: row;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .main-content {
-      padding: 50px;
-      overflow-y: auto;
-    }
-
-    .content-header {
-      text-align: left;
-    }
-
-    .alert-text {
-      margin: 0;
-      max-width: 100%;
-    }
-
-    .violation-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .action-area {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-
-    .time-info {
-      align-items: flex-start;
-    }
-
-    .back-button {
-      width: auto;
-    }
-
-    .content-footer {
-      flex-direction: row;
-      justify-content: space-between;
-      text-align: left;
-      align-items: center;
-    }
-
-    .kominfo-brand {
-      margin: 0;
-      max-width: none;
-      justify-content: flex-start;
-      text-align: left;
-    }
-
-    .footer-links {
-      justify-content: flex-end;
-    }
-  }
-</style>
