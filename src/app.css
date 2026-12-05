@@ -1034,10 +1034,12 @@ main {
 .legal-source-preview__copy {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-  padding: 13px 14px 15px;
+  align-items: center;
+  justify-items: center;
+  gap: 14px 20px;
+  padding: 15px 20px 17px;
   background: #23282e;
+  text-align: center;
 }
 
 .legal-source-preview__loading-art {
@@ -1441,6 +1443,12 @@ main {
   .legal-title-row { gap: 12px; }
   .legal-card__content h3 { font-size: 15px; }
   .legal-card__content p { font-size: 16px; }
+  .legal-source-preview__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 20px 16px;
+  }
+
   .site-footer {
     flex-direction: column;
     align-items: center;
