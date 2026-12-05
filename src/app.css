@@ -742,7 +742,7 @@ main {
 
 .section-heading h2 {
   justify-self: center;
-  width: fit-content;
+  width: max-content;
   max-width: 100%;
   margin: 0;
   font-size: clamp(39px, 5.2vw, 72px);
