@@ -1170,8 +1170,25 @@ main {
     padding: 23px 22px;
   }
 
-  .legal-card__number { display: flex; align-items: center; }
-  .legal-title-row { gap: 13px; margin-bottom: 13px; }
+  .legal-card__content {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .legal-card__number {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .legal-title-row {
+    grid-column: 1;
+    gap: 13px;
+    margin-bottom: 0;
+  }
+
+  .legal-card__content p {
+    grid-column: 1;
+  }
   .legal-card__content h3 { font-size: 15px; }
   .legal-card__content p { font-size: 16px; }
   .site-footer { align-items: flex-start; }
