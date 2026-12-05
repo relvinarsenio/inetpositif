@@ -1164,6 +1164,10 @@ main {
   .section-heading__body { grid-template-columns: 1fr minmax(180px, .68fr); }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+  .legal-list {
+    grid-template-columns: 1fr;
+  }
+
   .legal-card {
     grid-template-columns: 1fr;
     gap: 13px;
