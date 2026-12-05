@@ -159,7 +159,7 @@
 
   <a class="header-status" href="https://trustpositif.komdigi.go.id" target="_blank" rel="noopener noreferrer">
     <span class="status-dot"></span>
-    <span>Situs referensi</span>
+    <span>Portal Trust+</span>
     <ArrowUpRight size={14} aria-hidden="true" />
   </a>
 </header>
