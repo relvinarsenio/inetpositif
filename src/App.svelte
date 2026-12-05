@@ -17,6 +17,7 @@
   let copied = $state(false);
   let pageReady = $state(false);
   let headerHidden = $state(false);
+  let activeSection = $state("");
 
   let copyTimer;
   let entryTimer;
@@ -53,6 +54,18 @@
       }, 380);
     }
 
+    const updateActiveSection = () => {
+      const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 240);
+      const categories = document.getElementById("kategori");
+      const legal = document.getElementById("dasar-hukum");
+      const categoryTop = categories ? categories.getBoundingClientRect().top + window.scrollY : Infinity;
+      const legalTop = legal ? legal.getBoundingClientRect().top + window.scrollY : Infinity;
+
+      if (marker >= legalTop) activeSection = "dasar-hukum";
+      else if (marker >= categoryTop) activeSection = "kategori";
+      else activeSection = "";
+    };
+
     const handleScroll = () => {
       if (scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(() => {
@@ -62,6 +75,7 @@
         } else if (y > lastScrollY + 5 && y > 96) {
           headerHidden = true;
         }
+        updateActiveSection();
         const progress = Math.min(y / Math.max(window.innerHeight, 1), 1);
         document.documentElement.style.setProperty("--scroll-progress", String(progress));
         document.documentElement.style.setProperty("--parallax-y", (progress * -24) + "px");
@@ -72,6 +86,8 @@
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    updateActiveSection();
+    window.requestAnimationFrame(updateActiveSection);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -121,7 +137,7 @@
 
 {#if !pageReady}
   <div class="entry-screen" aria-label="Menyiapkan halaman" transition:fade={{ duration: 240 }}>
-    <span class="entry-mark" aria-hidden="true">T<span>+</span></span>
+    <img class="entry-mark" src="/favicon.svg" alt="" width="68" height="80" />
     <div class="entry-caption">TRUST+ / INTERFACE SIMULATION</div>
     <div class="entry-rule"><span></span></div>
   </div>
@@ -129,7 +145,7 @@
 
 <header class:header-hidden={headerHidden} class="site-header">
   <a class="brand-lockup" href="#top" aria-label="Internet Positif, ke awal halaman">
-    <span class="brand-mark" aria-hidden="true">T<span>+</span></span>
+    <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" />
     <span class="brand-type">
       <strong>INTERNET POSITIF</strong>
       <small>TRUST+ INFORMATION SYSTEM</small>
@@ -137,8 +153,8 @@
   </a>
 
   <nav class="site-nav" aria-label="Navigasi halaman">
-    <a href="#kategori">Klasifikasi</a>
-    <a href="#dasar-hukum">Dasar hukum</a>
+    <a class:active={activeSection === "kategori"} aria-current={activeSection === "kategori" ? "location" : undefined} href="#kategori">Klasifikasi</a>
+    <a class:active={activeSection === "dasar-hukum"} aria-current={activeSection === "dasar-hukum" ? "location" : undefined} href="#dasar-hukum">Dasar hukum</a>
   </nav>
 
   <a class="header-status" href="https://trustpositif.komdigi.go.id" target="_blank" rel="noopener noreferrer">
