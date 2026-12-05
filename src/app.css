@@ -789,7 +789,7 @@ main {
 .category-card {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 18px;
   min-height: 132px;
   padding: 25px 24px;
@@ -826,7 +826,7 @@ main {
 .category-card__copy {
   display: grid;
   gap: 7px;
-  padding-top: 2px;
+  padding-top: 0;
 }
 
 .category-card__copy small {
@@ -882,6 +882,7 @@ main {
   display: grid;
   grid-template-columns: max-content 19px minmax(0, 1fr);
   align-items: center;
+  align-content: start;
   gap: 11px 14px;
   min-width: 0;
 }
