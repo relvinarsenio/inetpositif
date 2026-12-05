@@ -1,40 +1,45 @@
-<aside
-  aria-label="Branding Internet Positif"
-  class="relative flex flex-col items-center justify-center text-center text-white p-[40px_30px] overflow-hidden md:flex-[0_0_35%] md:min-w-[320px] md:p-[60px_30px]"
->
-  <div
-    class="absolute inset-0 bg-gradient-to-br from-[#CE1126]/90 to-[#8B0D1A]/95"
-  ></div>
-  <div
-    class="absolute inset-0 pointer-events-none opacity-60"
-    style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15) 0%, transparent 20%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 20%);"
-  ></div>
+<aside class="signal-panel" aria-label="Ilustrasi sistem penyaringan Trust Plus">
+  <div class="signal-panel__top">
+    <span>TRUST+ <i>/</i> NETWORK</span>
+    <span class="panel-coordinate">ID · 00.01</span>
+  </div>
 
-  <div class="relative z-10 w-full flex flex-col items-center">
-    <div
-      class="flex flex-col items-center gap-[24px] mb-[24px]"
-    >
-      <div class="m-0 drop-shadow-[0_8px_16px_rgba(0,0,0,0.3)] shrink-0 transition-transform duration-300 hover:scale-105">
-        <img 
-          src="/favicon.svg" 
-          alt="Internet Positif Logo" 
-          width="100" 
-          height="100" 
-          class="pointer-events-none select-none"
-          draggable="false"
-        />
-      </div>
-      <h1
-        class="text-[36px] font-[800] leading-[1.05] tracking-[-0.02em] m-0 md:text-[38px] xl:text-[46px] break-words"
-      >
-        INTERNET<br />POSITIF
-      </h1>
+  <div class="signal-stage" aria-hidden="true">
+    <svg class="signal-orbits" viewBox="0 0 620 620" fill="none" focusable="false">
+      <circle cx="310" cy="310" r="262" stroke="currentColor" stroke-opacity=".12" />
+      <circle cx="310" cy="310" r="214" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="2 8" />
+      <circle cx="310" cy="310" r="168" stroke="currentColor" stroke-opacity=".27" />
+      <circle cx="310" cy="310" r="119" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="1 7" />
+      <path d="M310 22v66M310 532v66M22 310h66M532 310h66" stroke="currentColor" stroke-opacity=".45" />
+      <path d="M107 107l48 48m310 310 48 48m0-406-48 48M155 465l-48 48" stroke="currentColor" stroke-opacity=".22" />
+      <path d="M310 46v264h264" stroke="currentColor" stroke-opacity=".32" />
+    </svg>
+
+    <div class="signal-axis signal-axis--vertical"></div>
+    <div class="signal-axis signal-axis--horizontal"></div>
+    <div class="signal-crosshair signal-crosshair--one"></div>
+    <div class="signal-crosshair signal-crosshair--two"></div>
+
+    <div class="signal-core">
+      <span class="signal-core__caption">FILTERING</span>
+      <strong>T<span>+</span></strong>
+      <span class="signal-core__caption">TRUST POSITIF</span>
     </div>
-    <div
-      class="w-[48px] h-[4px] bg-[rgba(255,255,255,0.4)] rounded-[2px] mb-[20px]"
-    ></div>
-    <div class="text-[12px] font-[700] tracking-[0.25em] opacity-90 text-center">
-      TRUST+ FILTERING SYSTEM
+
+    <div class="signal-coordinate signal-coordinate--top">LAT&nbsp; 00° 47' 04.8" S</div>
+    <div class="signal-coordinate signal-coordinate--side">NETWORK / 2701</div>
+    <div class="signal-orbit-dot"></div>
+    <div class="signal-arc"></div>
+  </div>
+
+  <div class="signal-panel__bottom">
+    <div class="panel-status">
+      <span class="panel-status__icon"><span></span></span>
+      <span>
+        <small>STATUS JARINGAN</small>
+        <strong>Penyaringan aktif</strong>
+      </span>
     </div>
+    <span class="panel-version">SYSTEM<br />v.02—26</span>
   </div>
 </aside>
