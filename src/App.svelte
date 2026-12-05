@@ -13,6 +13,7 @@
   import AppFooter from "./lib/components/AppFooter.svelte";
 
   let currentDate = $state("");
+  let scrollbarCenterOffset = $state(0);
   let blockedDomain = $state("");
   let copied = $state(false);
   let pageReady = $state(false);
@@ -34,6 +35,7 @@
         window.innerWidth - document.documentElement.clientWidth,
       );
       const offset = isCompactViewport ? reservedScrollbarWidth / 2 : 0;
+      scrollbarCenterOffset = offset;
       document.documentElement.style.setProperty("--scrollbar-center-offset", offset + "px");
     };
 
@@ -171,7 +173,12 @@
   </div>
 {/if}
 
-<header class:header-hidden={headerHidden} class="site-header" inert={!pageReady}>
+<header
+  class:header-hidden={headerHidden}
+  class="site-header"
+  style:translate={scrollbarCenterOffset + "px 0"}
+  inert={!pageReady}
+>
   <a class="brand-lockup" href="#top" aria-label="Internet Positif, ke awal halaman">
     <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" />
     <span class="brand-type">
@@ -192,7 +199,12 @@
   </a>
 </header>
 
-<main id="top" aria-busy={!pageReady} inert={!pageReady}>
+<main
+  id="top"
+  aria-busy={!pageReady}
+  inert={!pageReady}
+  style:translate={scrollbarCenterOffset + "px 0"}
+>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <div class="eyebrow">
