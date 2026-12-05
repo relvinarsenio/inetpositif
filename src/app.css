@@ -145,14 +145,19 @@ a {
   transition: transform .24s ease;
 }
 
-.site-nav a:hover,
+.site-nav a:hover { color: #4c504c; }
+
 .site-nav a.active,
-.header-status:hover {
-  color: var(--signal);
+.header-status:hover { color: var(--signal); }
+
+.site-nav a:hover::after {
+  background: #b2b1aa;
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
-.site-nav a:hover::after,
 .site-nav a.active::after {
+  background: var(--signal);
   transform: scaleX(1);
   transform-origin: left;
 }
