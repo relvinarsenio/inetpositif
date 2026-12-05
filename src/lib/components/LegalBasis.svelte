@@ -5,8 +5,8 @@
 
 <div class="legal-list">
   <article class="legal-card">
-    <span class="legal-card__number">RUJUKAN 01</span>
     <div class="legal-card__content">
+      <span class="legal-card__number">RUJUKAN 01</span>
       <div class="legal-title-row">
         <Landmark size={19} strokeWidth={1.7} aria-hidden="true" />
         <h3>UU No. 19 Tahun 2016</h3>
@@ -23,8 +23,8 @@
   </article>
 
   <article class="legal-card">
-    <span class="legal-card__number">RUJUKAN 02</span>
     <div class="legal-card__content">
+      <span class="legal-card__number">RUJUKAN 02</span>
       <div class="legal-title-row">
         <FileText size={19} strokeWidth={1.7} aria-hidden="true" />
         <h3>Permenkominfo No. 5 Tahun 2020</h3>
