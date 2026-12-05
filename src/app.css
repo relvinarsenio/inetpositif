@@ -12,7 +12,6 @@
   --signal-soft: #f3ded9;
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --sans: "DM Sans", "Figtree", system-ui, sans-serif;
-  --scroll-progress: 0;
 }
 
 * {
@@ -26,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 0px;
+  scroll-padding-top: 78px;
   background: var(--paper);
 }
 
@@ -39,6 +38,18 @@ body {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  z-index: 101;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  content: "";
+  mix-blend-mode: overlay;
+  opacity: .028;
+  pointer-events: none;
 }
 
 button,
@@ -74,6 +85,10 @@ a {
 
 .site-header.header-hidden {
   transform: translateY(-105%);
+}
+
+.site-header.header-hidden:focus-within {
+  transform: translateY(0);
 }
 
 .brand-lockup {
@@ -258,7 +273,7 @@ main {
   max-width: 490px;
   margin: 0 0 29px;
   color: #5c615d;
-  font-size: clamp(15px, 1.25vw, 17px);
+  font-size: clamp(16px, 1.25vw, 17px);
   line-height: 1.7;
 }
 
@@ -757,8 +772,8 @@ main {
   max-width: 390px;
   margin: 0 0 5px;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .category-grid {
@@ -885,14 +900,14 @@ main {
   max-width: 440px;
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
 .legal-card__content .legal-detail {
   margin-top: 11px;
   color: #858780;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .site-footer {
@@ -1000,22 +1015,24 @@ main {
   to { transform: translateX(190%); }
 }
 
-@supports (animation-timeline: view()) {
-  .category-card,
-  .legal-card {
-    animation: reveal-card linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 30%;
-  }
-
-  @keyframes reveal-card {
-    from {
-      opacity: .55;
-      transform: translateY(16px);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .category-card,
+    .legal-card {
+      animation: reveal-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+
+    @keyframes reveal-card {
+      from {
+        opacity: .55;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   }
 }
@@ -1144,7 +1161,7 @@ main {
   .legal-card__number { display: block; }
   .legal-title-row { gap: 13px; margin-bottom: 13px; }
   .legal-card__content h3 { font-size: 15px; }
-  .legal-card__content p { font-size: 12px; }
+  .legal-card__content p { font-size: 16px; }
   .site-footer { align-items: flex-start; }
   .footer-links { justify-content: flex-start; }
 }
@@ -1170,7 +1187,7 @@ main {
   .eyebrow { gap: 8px; font-size: 8px; }
   .eyebrow-index { margin-left: 1px; }
   .hero h1 { margin: 28px 0 20px; font-size: clamp(65px, 15vw, 90px); letter-spacing: -.09em; }
-  .hero-description { font-size: 14px; }
+  .hero-description { font-size: 16px; }
   .domain-card { padding: 13px; }
   .domain-card__meta { font-size: 8px; }
   .domain-card__value code { font-size: 12px; }
@@ -1202,7 +1219,7 @@ main {
   .section-heading { gap: 16px; margin-bottom: 32px; }
   .section-heading__body { grid-template-columns: 1fr; gap: 16px; }
   .section-heading h2 { font-size: clamp(42px, 11.8vw, 60px); }
-  .section-heading p { font-size: 13px; }
+  .section-heading p { font-size: 16px; }
   .category-grid { grid-template-columns: 1fr 1fr; }
   .category-card { min-height: 116px; gap: 11px; padding: 17px 13px; }
   .category-card__icon { flex-basis: 31px; width: 31px; height: 31px; }
@@ -1212,7 +1229,7 @@ main {
   .legal-card { grid-template-columns: 1fr; gap: 12px; padding: 22px 17px; }
   .legal-title-row { gap: 12px; }
   .legal-card__content h3 { font-size: 15px; }
-  .legal-card__content p { font-size: 12px; }
+  .legal-card__content p { font-size: 16px; }
   .site-footer { flex-direction: column; gap: 17px; padding: 23px 19px 29px; }
   .footer-brand { font-size: 11px; }
   .footer-links { justify-content: flex-start; gap: 8px 13px; font-size: 10px; }
