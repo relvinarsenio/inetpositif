@@ -131,7 +131,6 @@
     name="description"
     content="Informasi mengenai pembatasan akses internet dan kanal resmi untuk mempelajari dasar kebijakan."
   />
-  <meta name="theme-color" content="#f3f0e9" />
   <title>Internet Positif — Simulasi Pemberitahuan Akses</title>
 </svelte:head>
 

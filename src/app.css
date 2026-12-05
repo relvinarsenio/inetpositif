@@ -718,8 +718,8 @@ main {
 
 .section-heading {
   display: grid;
-  grid-template-columns: minmax(155px, .45fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 76px);
+  grid-template-columns: minmax(145px, .28fr) minmax(0, 1fr);
+  gap: clamp(20px, 2vw, 32px);
   margin-bottom: 46px;
 }
 
@@ -1218,4 +1218,289 @@ main {
   }
 
   .access-summary__track { transform: none; }
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #111411;
+    --paper-bright: #191d19;
+    --ink: #f2efe8;
+    --muted: #a7ada4;
+    --line: #3a403a;
+    --signal: #ff6b5e;
+    --signal-dark: #e94e42;
+    --signal-soft: #3b2522;
+  }
+
+  html,
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .site-header {
+    border-bottom-color: rgba(242, 239, 232, .1);
+    background: rgba(17, 20, 18, .9);
+  }
+
+  .site-nav {
+    border-top-color: rgba(242, 239, 232, .1);
+  }
+
+  .site-nav a,
+  .header-status {
+    color: #c6cbc2;
+  }
+
+  .site-nav a:hover {
+    color: #f2efe8;
+  }
+
+  .site-nav a.active,
+  .header-status:hover {
+    color: var(--signal);
+  }
+
+  .site-nav a:hover::after {
+    background: #777c73;
+  }
+
+  .site-nav a.active::after {
+    background: var(--signal);
+  }
+
+  .hero {
+    border-bottom-color: var(--line);
+  }
+
+  .eyebrow-index {
+    color: #a0a59c;
+  }
+
+  .hero-description {
+    color: #b7bcb4;
+  }
+
+  .domain-card {
+    border-color: #414740;
+    background: rgba(255, 255, 255, .035);
+  }
+
+  .domain-card:hover {
+    border-color: #626a61;
+    background: rgba(255, 255, 255, .065);
+  }
+
+  .domain-card__meta {
+    color: #a0a59d;
+  }
+
+  .domain-card__value code {
+    color: #f4f0e8;
+  }
+
+  .domain-live {
+    color: #91d4ad;
+  }
+
+  .status-dot,
+  .domain-live span,
+  .access-summary__footer span {
+    background: #59b77f;
+    box-shadow: 0 0 0 3px rgba(89, 183, 127, .18);
+  }
+
+  .domain-live span {
+    box-shadow: none;
+  }
+
+  .copy-button {
+    color: #c5c9c1;
+  }
+
+  .copy-button:hover {
+    background: rgba(255, 255, 255, .08);
+    color: var(--ink);
+  }
+
+  .button-primary {
+    background: var(--ink);
+    color: #111411;
+  }
+
+  .button-primary:hover {
+    background: var(--signal);
+    color: #fff;
+  }
+
+  .time-stamp {
+    color: #a7aca4;
+  }
+
+  .time-stamp strong {
+    color: #dfe2db;
+  }
+
+  .reference-code {
+    color: #9ba098;
+  }
+
+  .access-summary {
+    border-color: #41473f;
+    background: linear-gradient(145deg, rgba(31, 35, 31, .97), rgba(22, 26, 23, .95));
+  }
+
+  .access-summary::before {
+    background:
+      linear-gradient(rgba(242, 239, 232, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242, 239, 232, .04) 1px, transparent 1px);
+  }
+
+  .access-summary::after {
+    color: rgba(255, 107, 94, .08);
+  }
+
+  .access-summary__label,
+  .access-summary__copy small,
+  .access-summary__footer small {
+    color: #a2a69e;
+  }
+
+  .access-summary__code {
+    border-color: #69443e;
+    color: var(--signal);
+  }
+
+  .access-summary__icon {
+    border-color: #69443e;
+  }
+
+  .access-summary__track span::before {
+    background: #4a5049;
+  }
+
+  .access-summary__track span:last-child::before {
+    background: var(--signal);
+  }
+
+  .access-summary__track i {
+    border-color: #5c625a;
+    background: #181c19;
+    color: #b8bdb4;
+  }
+
+  .access-summary__track span:last-child i {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: #fff;
+  }
+
+  .access-summary__track b {
+    color: #a1a69d;
+  }
+
+  .access-summary__track span:last-child b {
+    color: var(--signal);
+  }
+
+  .access-summary__details {
+    border-top-color: var(--line);
+  }
+
+  .access-summary__details div {
+    border-bottom-color: var(--line);
+  }
+
+  .access-summary__details dt {
+    color: #a6aba2;
+  }
+
+  .access-summary__details dd {
+    color: #e0e3dc;
+  }
+
+  .access-summary__footer span {
+    box-shadow: 0 0 0 3px rgba(89, 183, 127, .18);
+  }
+
+  .assurance-strip {
+    border-bottom-color: var(--line);
+  }
+
+  .assurance-label,
+  .section-heading p {
+    color: var(--muted);
+  }
+
+  .assurance-item {
+    color: #c3c8bf;
+  }
+
+  .section-index span {
+    color: #858a82;
+  }
+
+  .content-section {
+    border-bottom-color: var(--line);
+  }
+
+  .category-grid {
+    border-top-color: var(--line);
+    border-left-color: var(--line);
+  }
+
+  .category-card {
+    border-right-color: var(--line);
+    border-bottom-color: var(--line);
+  }
+
+  .category-card:hover,
+  .legal-card:hover {
+    background: rgba(255, 255, 255, .045);
+  }
+
+  .category-card__icon {
+    border-color: #4a4f48;
+  }
+
+  .category-card__copy small {
+    color: #9da299;
+  }
+
+  .legal-list {
+    border-top-color: var(--line);
+    border-left-color: var(--line);
+  }
+
+  .legal-card {
+    border-right-color: var(--line);
+    border-bottom-color: var(--line);
+  }
+
+  .legal-card__content .legal-detail {
+    color: #a3a79f;
+  }
+
+  .footer-brand {
+    color: #aab0a6;
+  }
+
+  .footer-links {
+    color: #9ca29a;
+  }
+
+  .footer-links a {
+    color: #e1e4dd;
+  }
+
+  .footer-links .footer-separator {
+    color: #697068;
+  }
+
+  .entry-screen {
+    background: #101210;
+    color: #f6f3ec;
+  }
 }
