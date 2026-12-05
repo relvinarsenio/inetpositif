@@ -38,7 +38,7 @@ src/
         ├── BrandSidebar.svelte         # Trust+ signal illustration
         ├── ViolationCategories.svelte  # General content classification grid
         ├── LegalBasis.svelte           # Policy reference cards
-        └── AppFooter.svelte            # Source links and simulation notice
+        └── AppFooter.svelte            # Government and reporting links
 public/
 └── favicon.svg                         # T+ mark
 index.html                              # HTML entry, metadata, and font preconnects
