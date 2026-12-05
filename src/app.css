@@ -1033,7 +1033,9 @@ main {
 
 .legal-source-preview__copy {
   display: grid;
-  gap: 7px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
   padding: 13px 14px 15px;
   background: #23282e;
 }
@@ -1049,6 +1051,7 @@ main {
 
 .legal-source-preview__copy strong {
   display: -webkit-box;
+  max-height: 2.8em;
   overflow: hidden;
   color: #f0f1f2;
   font-size: 14px;
@@ -1056,17 +1059,20 @@ main {
   line-height: 1.4;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .legal-card__content .legal-source-preview__copy p {
   display: -webkit-box;
+  max-height: 36px;
   overflow: hidden;
   margin: 0;
   color: #aeb4ba;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 18px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 @media (hover: hover) and (pointer: fine) {
