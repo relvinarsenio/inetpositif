@@ -1021,6 +1021,10 @@ main {
   font-weight: 600;
 }
 
+.legal-source-preview svg {
+  color: inherit;
+}
+
 .legal-source-preview > img {
   display: block;
   width: 100%;
@@ -1046,7 +1050,7 @@ main {
   -webkit-line-clamp: 2;
 }
 
-.legal-source-preview__copy p {
+.legal-card__content .legal-source-preview__copy p {
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
