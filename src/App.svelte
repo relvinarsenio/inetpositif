@@ -62,10 +62,10 @@
         } else if (y > lastScrollY + 5 && y > 96) {
           headerHidden = true;
         }
-        document.documentElement.style.setProperty(
-          "--scroll-progress",
-          String(Math.min(y / Math.max(window.innerHeight, 1), 1)),
-        );
+        const progress = Math.min(y / Math.max(window.innerHeight, 1), 1);
+        document.documentElement.style.setProperty("--scroll-progress", String(progress));
+        document.documentElement.style.setProperty("--parallax-y", (progress * -24) + "px");
+        document.documentElement.style.setProperty("--stage-y", (progress * -10) + "px");
         lastScrollY = y;
         scrollFrame = 0;
       });
@@ -116,13 +116,13 @@
     content="Informasi mengenai pembatasan akses internet dan kanal resmi untuk mempelajari dasar kebijakan."
   />
   <meta name="theme-color" content="#f3f0e9" />
-  <title>Internet Positif — Pemberitahuan Akses</title>
+  <title>Internet Positif — Simulasi Pemberitahuan Akses</title>
 </svelte:head>
 
 {#if !pageReady}
   <div class="entry-screen" aria-label="Menyiapkan halaman" transition:fade={{ duration: 240 }}>
     <span class="entry-mark" aria-hidden="true">T<span>+</span></span>
-    <div class="entry-caption">TRUST+ / INFORMATION SYSTEM</div>
+    <div class="entry-caption">TRUST+ / INTERFACE SIMULATION</div>
     <div class="entry-rule"><span></span></div>
   </div>
 {/if}
@@ -143,7 +143,7 @@
 
   <a class="header-status" href="https://trustpositif.komdigi.go.id" target="_blank" rel="noopener noreferrer">
     <span class="status-dot"></span>
-    <span>Portal resmi</span>
+    <span>Situs referensi</span>
     <ArrowUpRight size={14} aria-hidden="true" />
   </a>
 </header>
@@ -153,7 +153,7 @@
     <div class="hero-copy">
       <div class="eyebrow">
         <span class="eyebrow-rule"></span>
-        <span>PEMBERITAHUAN AKSES</span>
+        <span>SIMULASI ANTARMUKA</span>
         <span class="eyebrow-index">01 / 03</span>
       </div>
 
@@ -215,7 +215,7 @@
           <span>Waktu pemeriksaan</span>
           <strong>{currentDate}</strong>
         </div>
-        <span class="reference-code">REF&nbsp; / &nbsp;TP–ACCESS–01</span>
+        <span class="reference-code">MODE&nbsp; / &nbsp;SIMULASI</span>
       </div>
     </div>
 
