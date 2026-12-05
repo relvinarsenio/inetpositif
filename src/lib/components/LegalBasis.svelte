@@ -32,7 +32,15 @@
           >
             <div class="legal-source-preview__bar">
               <span class="legal-source-preview__domain">
-                <i></i>
+                <img
+                  class="legal-source-preview__favicon"
+                  src="https://peraturan.bpk.go.id/30/assets/media/logos/bpk-ico.ico"
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  decoding="async"
+                />
                 peraturan.bpk.go.id
               </span>
               <span class="legal-source-preview__open">
@@ -98,7 +106,15 @@
           >
             <div class="legal-source-preview__bar">
               <span class="legal-source-preview__domain">
-                <i></i>
+                <img
+                  class="legal-source-preview__favicon"
+                  src="https://peraturan.bpk.go.id/30/assets/media/logos/bpk-ico.ico"
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  decoding="async"
+                />
                 peraturan.bpk.go.id
               </span>
               <span class="legal-source-preview__open">
