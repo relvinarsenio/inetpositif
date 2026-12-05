@@ -1266,7 +1266,7 @@ main {
     padding: 23px 19px 29px;
     text-align: center;
   }
-  .footer-brand { width: 100%; justify-content: center; font-size: 11px; }
+  .footer-brand { width: 100%; justify-content: center; gap: 8px; font-size: 11px; }
   .footer-links { width: 100%; justify-content: center; gap: 8px 13px; font-size: 10px; text-align: center; }
 }
 
