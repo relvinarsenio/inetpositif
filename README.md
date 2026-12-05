@@ -1,22 +1,22 @@
-# 🛡️ Internet Positif Block Page
+# Internet Positif Block Page
 
 ![Svelte](https://img.shields.io/badge/svelte_5-%23f1413d.svg?style=for-the-badge&logo=svelte&logoColor=white) ![Vite](https://img.shields.io/badge/vite_7-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/tailwind_v4-%2306B6D4.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-An educational, responsive interface study inspired by the Indonesian Internet Positif / Trust+ access notice. Built with **Svelte 5**, **Vite 7**, and **Tailwind CSS v4**.
+An educational, responsive interface study inspired by the Indonesian Internet Positif / Trust+ access notice. The project uses Svelte 5, Vite 7, and Tailwind CSS v4.
 
 > This project is a simulation and is not an official government service.
 
-## ✨ Features
+## Features
 
-- **Responsive editorial layout** — Oversized type and a signal-inspired visual panel adapt from desktop to mobile.
-- **Motion with reduced-motion support** — Staggered headline entry, scroll-reactive navigation, subtle parallax, and scroll-linked section reveals respect the visitor's motion preference.
-- **Dynamic domain display** — Reads the cf_site_uri query parameter when present and falls back to the current hostname.
-- **Copy and navigation controls** — Copy the detected domain or return to the previous page.
-- **Clear classification context** — Lists general filtering categories without claiming which category applies to the displayed domain.
-- **Policy references and source links** — Presents the references included in this educational project, with links to related services.
-- **Accessible interaction** — Semantic sections, focus-visible outlines, descriptive labels, and safe attributes on external links.
+- The editorial layout pairs oversized type with a signal-inspired visual panel and adapts to desktop and mobile screens.
+- The page uses staggered headline entry, scroll-reactive navigation, subtle parallax, and scroll-linked section reveals. These effects respect the visitor's motion preference.
+- When present, the cf_site_uri query parameter supplies the domain; otherwise, the page uses the current hostname.
+- Visitors can copy the detected domain or return to the previous page.
+- The page lists general filtering categories and does not identify a category for the displayed domain.
+- It includes this educational project's policy references and links to related services.
+- Semantic sections, focus-visible outlines, descriptive labels, and safe external-link attributes support accessible interaction.
 
-## 🛠️ Tech Stack
+## Tech stack
 
 | Technology | Version | Purpose |
 |---|---|---|
@@ -26,7 +26,7 @@ An educational, responsive interface study inspired by the Indonesian Internet P
 | [Lucide Svelte](https://lucide.dev/) | latest | Tree-shaken interface icons |
 | DM Sans + IBM Plex Mono | — | Display/body and technical label typography |
 
-## 📂 Project Structure
+## Project structure
 
 ~~~
 src/
@@ -44,16 +44,16 @@ public/
 index.html                              # HTML entry, metadata, and font preconnects
 ~~~
 
-## 🚀 Getting Started
+## Getting started
 
 ~~~
 npm install
 npm run dev
 ~~~
 
-Create a production build with npm run build, then preview it using npm run preview.
+Run npm run build to create a production build. Then run npm run preview to view it.
 
-## 🔗 Domain Detection
+## Domain detection
 
 | Scenario | URL | Displayed domain |
 |---|---|---|
@@ -61,10 +61,10 @@ Create a production build with npm run build, then preview it using npm run prev
 | Invalid URI fallback | ?cf_site_uri=some-string | some-string |
 | No parameter | localhost:5173 | localhost |
 
-## ⚖️ Legal References
+## Legal references
 
-The interface retains example references to UU No. 19/2016 and Permenkominfo No. 5/2020. Confirm current official regulations before using or adapting this content for a real service.
+The interface includes example references to UU No. 19/2016 and Permenkominfo No. 5/2020. Confirm current official regulations before using or adapting this content for a real service.
 
-## 📜 License
+## License
 
-This project is for **educational and simulation purposes only**.
+This project is for educational and simulation purposes only.
