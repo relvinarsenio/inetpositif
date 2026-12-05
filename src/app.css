@@ -440,12 +440,53 @@ main {
 }
 
 .access-summary {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   align-self: center;
-  width: min(100%, 460px);
+  width: min(100%, 520px);
+  min-height: 450px;
   margin: 28px 0;
-  padding: 24px 26px;
+  padding: 30px;
+  overflow: hidden;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .34);
+  background: linear-gradient(145deg, rgba(251, 250, 247, .94), rgba(238, 234, 225, .78));
+}
+
+.access-summary::before,
+.access-summary::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.access-summary::before {
+  inset: 0;
+  background:
+    linear-gradient(rgba(23, 25, 24, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 25, 24, .035) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(135deg, #000 10%, transparent 92%);
+  opacity: .8;
+}
+
+.access-summary::after {
+  right: -.035em;
+  bottom: -.17em;
+  color: rgba(214, 47, 36, .055);
+  font-size: clamp(150px, 17vw, 220px);
+  font-weight: 800;
+  letter-spacing: -.14em;
+  line-height: .8;
+  content: "403";
+}
+
+.access-summary > * {
+  position: relative;
+  z-index: 1;
 }
 
 .access-summary__header,
@@ -526,13 +567,66 @@ main {
 
 .access-summary__track {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
 }
 
-.access-summary__track span { height: 2px; background: #d5d2ca; }
-.access-summary__track span:last-child { background: var(--signal); }
+.access-summary__track span {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-width: 0;
+  padding-top: 22px;
+}
+
+.access-summary__track span::before {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #d5d2ca;
+  content: "";
+}
+
+.access-summary__track span:last-child::before { background: var(--signal); }
+
+.access-summary__track i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #c9c7c0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: #777a74;
+  font-family: var(--mono);
+  font-size: 6px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.access-summary__track span:last-child i {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: white;
+}
+
+.access-summary__track b {
+  color: #858780;
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
+
+.access-summary__track span:last-child b { color: var(--signal); }
 
 .access-summary__details { margin: 0; border-top: 1px solid var(--line); }
 
@@ -941,7 +1035,13 @@ main {
     padding: 21px;
   }
 
-  .access-summary__result { padding: 19px 0 16px; }
+  .access-summary {
+    min-height: 410px;
+    padding: 26px;
+  }
+
+  .access-summary__result { padding: 21px 0 18px; }
+  .access-summary__track { gap: 10px; }
 
   .section-heading__body {
     grid-template-columns: 1fr;
@@ -1000,8 +1100,9 @@ main {
   .hero h1 { font-size: clamp(74px, 13vw, 112px); }
   .hero-description { max-width: 560px; }
 
-  .access-summary { padding: 20px; }
+  .access-summary { min-height: 390px; padding: 25px; }
   .access-summary__copy strong { font-size: 17px; }
+  .access-summary__track { gap: 12px; }
   .access-summary__details div { padding: 9px 0; }
 
   .assurance-strip {
@@ -1069,9 +1170,19 @@ main {
   .time-stamp { gap: 6px; max-width: 250px; }
   .time-stamp strong { flex-basis: 100%; padding-left: 21px; }
   .reference-code { font-size: 8px; }
-  .access-summary { padding: 17px; }
+  .access-summary {
+    min-height: 0;
+    padding: 17px;
+    background: rgba(255, 255, 255, .34);
+  }
+  .access-summary::before, .access-summary::after { display: none; }
   .access-summary__result { gap: 11px; padding: 17px 0 14px; }
   .access-summary__icon { flex-basis: 37px; width: 37px; height: 37px; }
+  .access-summary__track { grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 14px; }
+  .access-summary__track span { display: block; height: 2px; padding: 0; background: #d5d2ca; }
+  .access-summary__track span::before { display: none; }
+  .access-summary__track i, .access-summary__track b { display: none; }
+  .access-summary__track span:last-child { background: var(--signal); }
   .access-summary__copy strong { font-size: 16px; }
   .access-summary__details dt, .access-summary__details dd { font-size: 10px; }
   .assurance-strip { padding: 17px 19px; }
