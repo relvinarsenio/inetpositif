@@ -1,7 +1,7 @@
 <aside class="signal-panel" aria-label="Ilustrasi sistem penyaringan Trust Plus">
   <div class="signal-panel__top">
     <span>TRUST+ <i>/</i> NETWORK</span>
-    <span class="panel-coordinate">ID · 00.01</span>
+    <span class="panel-coordinate">SIMULASI / ID</span>
   </div>
 
   <div class="signal-stage" aria-hidden="true">
@@ -26,8 +26,8 @@
       <span class="signal-core__caption">TRUST POSITIF</span>
     </div>
 
-    <div class="signal-coordinate signal-coordinate--top">LAT&nbsp; 00° 47' 04.8" S</div>
-    <div class="signal-coordinate signal-coordinate--side">NETWORK / 2701</div>
+    <div class="signal-coordinate signal-coordinate--top">REGION / INDONESIA</div>
+    <div class="signal-coordinate signal-coordinate--side">UI CONCEPT / 001</div>
     <div class="signal-orbit-dot"></div>
     <div class="signal-arc"></div>
   </div>
@@ -36,10 +36,10 @@
     <div class="panel-status">
       <span class="panel-status__icon"><span></span></span>
       <span>
-        <small>STATUS JARINGAN</small>
-        <strong>Penyaringan aktif</strong>
+        <small>STATUS VISUAL</small>
+        <strong>Simulasi Trust+</strong>
       </span>
     </div>
-    <span class="panel-version">SYSTEM<br />v.02—26</span>
+    <span class="panel-version">INTERFACE<br />STUDY</span>
   </div>
 </aside>
