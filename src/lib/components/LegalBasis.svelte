@@ -23,7 +23,13 @@
               <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </h3>
-          <div class="legal-source-preview" aria-hidden="true">
+          <a
+            class="legal-source-preview"
+            href="https://peraturan.bpk.go.id/Details/274494/uu-no-1-tahun-2024"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka halaman resmi UU No. 1 Tahun 2024 di JDIH BPK"
+          >
             <div class="legal-source-preview__bar">
               <span class="legal-source-preview__domain">
                 <i></i>
@@ -51,7 +57,7 @@
                 dengan UU No. 19 Tahun 2016.
               </p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
       <p>
@@ -83,7 +89,13 @@
               <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </h3>
-          <div class="legal-source-preview" aria-hidden="true">
+          <a
+            class="legal-source-preview"
+            href="https://peraturan.bpk.go.id/Details/203049/permenkominfo-no-5-tahun-2020"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka halaman resmi Permenkominfo No. 5 Tahun 2020 di JDIH BPK"
+          >
             <div class="legal-source-preview__bar">
               <span class="legal-source-preview__domain">
                 <i></i>
@@ -111,7 +123,7 @@
                 Tahun 2021.
               </p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
       <p>
