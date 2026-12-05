@@ -2,71 +2,68 @@
 
 ![Svelte](https://img.shields.io/badge/svelte_5-%23f1413d.svg?style=for-the-badge&logo=svelte&logoColor=white) ![Vite](https://img.shields.io/badge/vite_7-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/tailwind_v4-%2306B6D4.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-A modern, responsive recreation of the Indonesian "Internet Positif" / Komdigi Trust+ block page, built with **Svelte 5**, **Vite 7**, and **Tailwind CSS v4**.
+An educational, responsive interface study inspired by the Indonesian Internet Positif / Trust+ access notice. Built with **Svelte 5**, **Vite 7**, and **Tailwind CSS v4**.
+
+> This project is a simulation and is not an official government service.
 
 ## ✨ Features
 
-- **📱 Fully Responsive** — Mobile-first stacked layout → Desktop split-screen with branding sidebar.
-- **🌙 Dark Mode** — Auto-detects system color scheme (Light / Dark).
-- **🪟 Glassmorphism UI** — Ambient gradient glow background with frosted-glass cards and backdrop blur.
-- **🎬 Entrance Animations** — Staggered `fly` transitions via Svelte's built-in transition system.
-- **⚡ Dynamic Content** — Auto-detects blocked domain via `?cf_site_uri=` query parameter, displays locale-aware date/time.
-- **🎨 Premium Visuals** — Custom T+ shield logo (SVG with gradients & drop shadow), `lucide-svelte` icons, Figtree typography.
-- **♿ Accessible** — Semantic HTML, `aria-label` attributes, `rel="noopener noreferrer"` on external links.
-- **⚖️ Legal Info** — References to UU ITE No. 19/2016 and Permenkominfo No. 5/2020.
+- **Responsive editorial layout** — Oversized type and a signal-inspired visual panel adapt from desktop to mobile.
+- **Motion with reduced-motion support** — Staggered headline entry, scroll-reactive navigation, subtle parallax, and scroll-linked section reveals respect the visitor's motion preference.
+- **Dynamic domain display** — Reads the cf_site_uri query parameter when present and falls back to the current hostname.
+- **Copy and navigation controls** — Copy the detected domain or return to the previous page.
+- **Clear classification context** — Lists general filtering categories without claiming which category applies to the displayed domain.
+- **Policy references and source links** — Presents the references included in this educational project, with links to related services.
+- **Accessible interaction** — Semantic sections, focus-visible outlines, descriptive labels, and safe attributes on external links.
 
 ## 🛠️ Tech Stack
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Svelte](https://svelte.dev/) | 5 | UI framework with Runes (`$state`, `$props`) |
-| [Vite](https://vitejs.dev/) | 7 | Build tool & dev server |
-| [Tailwind CSS](https://tailwindcss.com/) | 4 | Utility-first CSS (via `@tailwindcss/vite`) |
-| [Lucide Svelte](https://lucide.dev/) | latest | Icon library (tree-shaken per-icon imports) |
+| [Svelte](https://svelte.dev/) | 5 | UI framework with Runes ($state, $props) |
+| [Vite](https://vitejs.dev/) | 7 | Build tool and dev server |
+| [Tailwind CSS](https://tailwindcss.com/) | 4 | CSS foundation |
+| [Lucide Svelte](https://lucide.dev/) | latest | Tree-shaken interface icons |
+| DM Sans + IBM Plex Mono | — | Display/body and technical label typography |
 
 ## 📂 Project Structure
 
-```
+~~~
 src/
-├── App.svelte                          # Main layout & page logic
-├── app.css                             # Tailwind imports & CSS variables
+├── App.svelte                          # Page structure, domain detection, and interactions
+├── app.css                             # Design system, responsive layout, and motion
 ├── main.js                             # Svelte mount entry point
 └── lib/
     └── components/
-        ├── BrandSidebar.svelte         # Red sidebar with T+ logo
-        ├── ViolationCategories.svelte  # 6-category violation grid
-        ├── LegalBasis.svelte           # Legal references cards
-        └── AppFooter.svelte            # Footer with external links
+        ├── BrandSidebar.svelte         # Trust+ signal illustration
+        ├── ViolationCategories.svelte  # General content classification grid
+        ├── LegalBasis.svelte           # Policy reference cards
+        └── AppFooter.svelte            # Source links and simulation notice
 public/
-└── favicon.svg                         # T+ shield logo (gradient SVG)
-index.html                              # HTML entry with preloads
-```
+└── favicon.svg                         # T+ mark
+index.html                              # HTML entry, metadata, and font preconnects
+~~~
 
 ## 🚀 Getting Started
 
-```bash
-# Install dependencies
+~~~
 npm install
-
-# Run development server
 npm run dev
+~~~
 
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
+Create a production build with npm run build, then preview it using npm run preview.
 
 ## 🔗 Domain Detection
 
-The page automatically detects which domain is blocked:
-
-| Scenario | URL | Displayed Domain |
+| Scenario | URL | Displayed domain |
 |---|---|---|
-| Cloudflare block | `?cf_site_uri=https://blocked.com` | `blocked.com` |
-| Invalid URI fallback | `?cf_site_uri=some-string` | `some-string` |
-| No parameter | `localhost:5173` | `localhost` |
+| Cloudflare block | ?cf_site_uri=https://blocked.com | blocked.com |
+| Invalid URI fallback | ?cf_site_uri=some-string | some-string |
+| No parameter | localhost:5173 | localhost |
+
+## ⚖️ Legal References
+
+The interface retains example references to UU No. 19/2016 and Permenkominfo No. 5/2020. Confirm current official regulations before using or adapting this content for a real service.
 
 ## 📜 License
 
