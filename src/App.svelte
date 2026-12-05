@@ -27,6 +27,19 @@
   const currentYear = new Date().getFullYear();
 
   onMount(() => {
+    const updateCenterOffset = () => {
+      const isCompactViewport = window.matchMedia("(max-width: 800px)").matches;
+      const reservedScrollbarWidth = Math.max(
+        0,
+        window.innerWidth - document.documentElement.clientWidth,
+      );
+      const offset = isCompactViewport ? reservedScrollbarWidth / 2 : 0;
+      document.documentElement.style.setProperty("--scrollbar-center-offset", offset + "px");
+    };
+
+    updateCenterOffset();
+    window.addEventListener("resize", updateCenterOffset, { passive: true });
+
     const params = new URLSearchParams(window.location.search);
     const siteUri = params.get("cf_site_uri");
 
@@ -101,6 +114,7 @@
     window.requestAnimationFrame(updateActiveSection);
 
     return () => {
+      window.removeEventListener("resize", updateCenterOffset);
       window.removeEventListener("scroll", handleScroll);
       disposed = true;
       if (entryTimer) window.clearTimeout(entryTimer);
