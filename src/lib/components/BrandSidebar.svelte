@@ -15,7 +15,11 @@
       <strong>Akses tidak diteruskan</strong>
     </span>
   </div>
-  <div class="access-summary__track" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="access-summary__track" aria-hidden="true">
+    <span><i>01</i><b>Alamat</b></span>
+    <span><i>02</i><b>Penyaringan</b></span>
+    <span><i>03</i><b>Hasil</b></span>
+  </div>
   <dl class="access-summary__details">
     <div><dt>Alamat tujuan</dt><dd>Terdeteksi</dd></div>
     <div><dt>Penyaringan</dt><dd>Diterapkan</dd></div>
