@@ -18,7 +18,13 @@
       </div>
       <p>
         Perubahan kedua atas UU No. 11 Tahun 2008 tentang Informasi dan Transaksi
-        Elektronik; perubahan pertamanya ditetapkan melalui UU No. 19 Tahun 2016.
+        Elektronik; perubahan pertamanya ditetapkan melalui{" "}
+        <a
+          class="legal-inline-link"
+          href="https://peraturan.bpk.go.id/Details/37582/uu-no-19-tahun-2016"
+          target="_blank"
+          rel="noopener noreferrer"
+        >UU No. 19 Tahun 2016</a>.
       </p>
       <p class="legal-detail">
         Menyempurnakan ketentuan mengenai informasi elektronik, perbuatan yang
