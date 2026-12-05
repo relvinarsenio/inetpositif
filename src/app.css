@@ -741,6 +741,9 @@ main {
 }
 
 .section-heading h2 {
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
   font-size: clamp(39px, 5.2vw, 72px);
   font-weight: 700;
@@ -1046,6 +1049,11 @@ main {
   .section-heading__body {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .section-heading h2 {
+    justify-self: start;
+    width: auto;
   }
 }
 
