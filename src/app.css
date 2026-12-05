@@ -1407,7 +1407,7 @@ main {
 }
 
 @media (max-width: 800px) {
-  html { scroll-padding-top: 112px; }
+  html { scroll-padding-top: 112px; overflow-x: clip; }
   main {
     padding-top: 112px;
   }
@@ -1490,6 +1490,10 @@ main {
 
   .legal-list {
     grid-template-columns: 1fr;
+  }
+
+  .legal-source-preview {
+    translate: -50px 0;
   }
 
   .legal-card {
