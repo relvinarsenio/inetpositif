@@ -749,6 +749,7 @@ main {
   font-weight: 700;
   letter-spacing: -.075em;
   line-height: .97;
+  text-align: center;
 }
 
 .section-heading p {
@@ -1054,6 +1055,7 @@ main {
   .section-heading h2 {
     justify-self: start;
     width: auto;
+    text-align: left;
   }
 }
 
