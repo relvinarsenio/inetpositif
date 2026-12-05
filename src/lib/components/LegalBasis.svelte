@@ -1,3 +1,8 @@
+<script>
+  import FileText from "lucide-svelte/icons/file-text";
+  import Landmark from "lucide-svelte/icons/landmark";
+</script>
+
 <div class="legal-list">
   <article class="legal-card">
     <span class="legal-card__number">RUJUKAN 01</span>
@@ -20,9 +25,7 @@
     <div class="legal-card__content">
       <FileText size={19} strokeWidth={1.7} aria-hidden="true" />
       <h3>Permenkominfo No. 5 Tahun 2020</h3>
-      <p>
-        Tentang Penyelenggara Sistem Elektronik Lingkup Privat.
-      </p>
+      <p>Tentang Penyelenggara Sistem Elektronik Lingkup Privat.</p>
       <p class="legal-detail">
         Mengatur kewajiban penyelenggara sistem elektronik terkait konten yang
         dilarang dan melanggar hukum.
@@ -30,8 +33,3 @@
     </div>
   </article>
 </div>
-
-<script>
-  import FileText from "lucide-svelte/icons/file-text";
-  import Landmark from "lucide-svelte/icons/landmark";
-</script>
