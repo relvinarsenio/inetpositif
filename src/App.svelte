@@ -1,9 +1,12 @@
 <script>
   import { onMount } from "svelte";
-  import { fly } from 'svelte/transition';
-  import ChevronLeft from "lucide-svelte/icons/chevron-left";
-  import Ban from "lucide-svelte/icons/ban";
-  
+  import { fade } from "svelte/transition";
+  import ArrowLeft from "lucide-svelte/icons/arrow-left";
+  import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
+  import Check from "lucide-svelte/icons/check";
+  import Clock from "lucide-svelte/icons/clock";
+  import Copy from "lucide-svelte/icons/copy";
+
   import BrandSidebar from "./lib/components/BrandSidebar.svelte";
   import ViolationCategories from "./lib/components/ViolationCategories.svelte";
   import LegalBasis from "./lib/components/LegalBasis.svelte";
@@ -11,168 +14,280 @@
 
   let currentDate = $state("");
   let blockedDomain = $state("");
+  let copied = $state(false);
+  let pageReady = $state(false);
+  let headerHidden = $state(false);
+  let activeSection = $state("");
+
+  let copyTimer;
+  let entryTimer;
+  let scrollFrame = 0;
+  let lastScrollY = 0;
+
   const currentYear = new Date().getFullYear();
 
   onMount(() => {
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-
     const params = new URLSearchParams(window.location.search);
     const siteUri = params.get("cf_site_uri");
 
     if (siteUri) {
       try {
-        blockedDomain = new URL(siteUri).hostname;
-      } catch (e) {
+        blockedDomain = new URL(siteUri).hostname || siteUri;
+      } catch {
         blockedDomain = siteUri;
       }
     } else {
-      blockedDomain = window.location.hostname;
+      blockedDomain = window.location.hostname || "alamat tidak diketahui";
     }
 
     currentDate = new Date().toLocaleString("id-ID", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
+      dateStyle: "long",
+      timeStyle: "short",
     });
+
+    let disposed = false;
+    const revealPage = () => {
+      if (!disposed) pageReady = true;
+    };
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      revealPage();
+    } else {
+      const faviconReady = new Promise((resolve) => {
+        const icon = new Image();
+        icon.onload = resolve;
+        icon.onerror = resolve;
+        icon.src = "/favicon.svg";
+        if (icon.complete) resolve();
+      });
+      const fontsReady = document.fonts?.ready ?? Promise.resolve();
+      entryTimer = window.setTimeout(revealPage, 900);
+      Promise.allSettled([fontsReady, faviconReady]).then(() => {
+        if (disposed) return;
+        if (entryTimer) window.clearTimeout(entryTimer);
+        entryTimer = window.setTimeout(revealPage, 160);
+      });
+    }
+
+    const updateActiveSection = () => {
+      const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 240);
+      const categories = document.getElementById("kategori");
+      const legal = document.getElementById("dasar-hukum");
+      const categoryTop = categories ? categories.getBoundingClientRect().top + window.scrollY : Infinity;
+      const legalTop = legal ? legal.getBoundingClientRect().top + window.scrollY : Infinity;
+
+      if (marker >= legalTop) activeSection = "dasar-hukum";
+      else if (marker >= categoryTop) activeSection = "kategori";
+      else activeSection = "";
+    };
+
+    const handleScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < 24 || y < lastScrollY - 4) {
+          headerHidden = false;
+        } else if (y > lastScrollY + 5 && y > 96) {
+          headerHidden = true;
+        }
+        updateActiveSection();
+        lastScrollY = y;
+        scrollFrame = 0;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateActiveSection();
+    window.requestAnimationFrame(updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      disposed = true;
+      if (entryTimer) window.clearTimeout(entryTimer);
+      if (copyTimer) window.clearTimeout(copyTimer);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    };
   });
+
+  async function copyDomain() {
+    if (!blockedDomain) return;
+    try {
+      await navigator.clipboard.writeText(blockedDomain);
+      copied = true;
+      if (copyTimer) window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copied = false;
+      }, 1800);
+    } catch {
+      copied = false;
+    }
+  }
+
+  function moveMagnet(event) {
+    if (
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - (bounds.left + bounds.width / 2)) * 0.12;
+    const y = (event.clientY - (bounds.top + bounds.height / 2)) * 0.12;
+    event.currentTarget.style.setProperty("--magnet-x", x + "px");
+    event.currentTarget.style.setProperty("--magnet-y", y + "px");
+  }
+
+  function resetMagnet(event) {
+    event.currentTarget.style.setProperty("--magnet-x", "0px");
+    event.currentTarget.style.setProperty("--magnet-y", "0px");
+  }
 </script>
 
 <svelte:head>
   <meta
     name="description"
-    content="Halaman blokir Internet Positif dari Kementerian Komunikasi dan Digital Republik Indonesia. Situs ini diblokir karena melanggar peraturan perundang-undangan di Indonesia."
+    content="Informasi mengenai pembatasan akses internet dan kanal resmi untuk mempelajari dasar kebijakan."
   />
-  <meta
-    name="keywords"
-    content="Internet Positif, Trust+, Komdigi, blokir situs, konten negatif, pemblokiran, UU ITE, Indonesia, keamanan internet, filter konten, konten terlarang, Trust Positif"
-  />
-  <meta
-    name="author"
-    content="Kementerian Komunikasi dan Digital Republik Indonesia"
-  />
-  <meta name="language" content="id" />
-  <meta name="geo.country" content="id" />
-  <meta name="geo.region" content="id_ID" />
-  <meta name="geo.placename" content="Indonesia" />
-  <meta name="robots" content="index,follow" />
-  <meta name="googlebot" content="index,follow" />
-  <meta name="google" content="notranslate" />
-  <meta name="rating" content="general" />
-  <meta name="revisit-after" content="7 days" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta
-    property="og:title"
-    content="Internet Positif - Akses Dibatasi | Komdigi Trust+ Filtering System"
-  />
-  <meta
-    property="og:description"
-    content="Situs ini tidak dapat diakses karena termasuk dalam kategori yang dilarang berdasarkan peraturan di Indonesia."
-  />
-  <meta property="og:type" content="website" />
-  <meta
-    property="og:url"
-    content="https://trustpositif.komdigi.go.id/blocked"
-  />
-  <meta
-    property="og:image"
-    content="https://trustpositif.komdigi.go.id/og-image.jpg"
-  />
-  <meta property="og:locale" content="id_ID" />
-  <meta property="og:site_name" content="Internet Positif" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Internet Positif - Akses Dibatasi" />
-  <meta
-    name="twitter:description"
-    content="Situs ini tidak dapat diakses karena termasuk dalam kategori yang dilarang berdasarkan peraturan di Indonesia."
-  />
-  <meta
-    name="twitter:image"
-    content="https://trustpositif.komdigi.go.id/twitter-image.jpg"
-  />
-  <link rel="canonical" href="https://trustpositif.komdigi.go.id" />
-  <title
-    >Internet Positif - Akses Dibatasi | Komdigi Trust+ Filtering System</title
-  >
-  {@html `<script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Internet Positif - Akses Dibatasi",
-      "description": "Halaman blokir Internet Positif dari Kementerian Komunikasi dan Digital RI",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Kementerian Komunikasi dan Digital RI",
-        "url": "https://www.komdigi.go.id",
-        "logo": "https://www.komdigi.go.id/logo.png"
-      }
-    }
-    </script>`}
+  <title>Internet Positif — Simulasi Pemberitahuan Akses</title>
 </svelte:head>
 
-<div class="min-h-screen flex items-center justify-center p-[20px] bg-[#e2e8f0] dark:bg-[#0f172a] relative overflow-hidden">
-  <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-(--brand-red) opacity-[0.25] dark:opacity-[0.15] blur-[100px] pointer-events-none md:w-[35vw] md:h-[35vw]"></div>
-  <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-600 opacity-[0.2] dark:opacity-10 blur-[100px] pointer-events-none md:w-[35vw] md:h-[35vw]"></div>
+{#if !pageReady}
+  <div class="entry-screen" role="status" aria-live="polite" aria-label="Menyiapkan halaman" transition:fade={{ duration: 240 }}>
+    <img class="entry-mark" src="/favicon.svg" alt="" width="68" height="80" />
+    <div class="entry-caption">TRUST+ / INTERFACE SIMULATION</div>
+    <div class="entry-rule"><span></span></div>
+  </div>
+{/if}
 
-  <div
-    in:fly={{ y: 30, duration: 600, delay: 100 }}
-    class="relative flex flex-col bg-white/60 dark:bg-black/40 backdrop-blur-2xl border border-white/60 dark:border-white/5 w-full max-w-[1100px] rounded-[24px] overflow-hidden shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] md:flex-row md:min-h-[650px] z-10"
-  >
-    <BrandSidebar />
+<header class:header-hidden={headerHidden} class="site-header" inert={!pageReady}>
+  <a class="brand-lockup" href="#top" aria-label="Internet Positif, ke awal halaman">
+    <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" />
+    <span class="brand-type">
+      <strong>INTERNET POSITIF</strong>
+      <small>TRUST+ INFORMATION SYSTEM</small>
+    </span>
+  </a>
 
-    <main class="flex-1 flex flex-col p-[30px] md:p-[50px] md:overflow-y-auto">
-      <div class="mb-[30px] text-center md:text-left">
-        <div
-          class="inline-flex items-center gap-[6px] bg-white/60 dark:bg-black/40 backdrop-blur-md text-(--brand-red) px-[12px] py-[6px] rounded-[100px] text-[13px] font-[600] mb-[16px] border border-white/60 dark:border-white/10 shadow-sm"
-        >
-          <Ban size={16} />
-          <span>Akses Dibatasi</span>
+  <nav class="site-nav" aria-label="Navigasi halaman">
+    <a class:active={activeSection === "kategori"} aria-current={activeSection === "kategori" ? "location" : undefined} href="#kategori">Klasifikasi</a>
+    <a class:active={activeSection === "dasar-hukum"} aria-current={activeSection === "dasar-hukum" ? "location" : undefined} href="#dasar-hukum">Dasar hukum</a>
+  </nav>
+
+  <a class="header-status" href="https://trustpositif.komdigi.go.id" target="_blank" rel="noopener noreferrer">
+    <span class="status-dot"></span>
+    <span>Portal Trust+</span>
+    <ArrowUpRight size={14} aria-hidden="true" />
+  </a>
+</header>
+
+<main id="top" aria-busy={!pageReady} inert={!pageReady}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="eyebrow-rule"></span>
+        <span>SIMULASI ANTARMUKA</span>
+        <span class="eyebrow-index">01 / 03</span>
+      </div>
+
+      <h1 id="hero-title" aria-label="Akses dibatasi">
+        <span class="headline-line"><span class="reveal-word" style="--delay: 80ms">AKSES</span></span>
+        <span class="headline-line headline-line--accent"><span class="reveal-word" style="--delay: 180ms">DIBATASI<span class="headline-period">.</span></span></span>
+      </h1>
+
+      <p class="hero-description">
+        Alamat yang Anda tuju tidak dapat dibuka melalui jaringan ini. Pembatasan akses
+        diterapkan sesuai klasifikasi dan ketentuan yang berlaku.
+      </p>
+
+      <div class="domain-card">
+        <div class="domain-card__meta">
+          <span>ALAMAT YANG DIMINTA</span>
+          <span class="domain-live"><span></span>TERDETEKSI</span>
         </div>
-        <div>
-          <h2
-            class="text-[24px] font-[700] text-(--text-main) mb-[12px] break-all"
+        <div class="domain-card__value">
+          <code>{blockedDomain}</code>
+          <button
+            class="copy-button"
+            type="button"
+            onclick={copyDomain}
+            aria-label={copied ? "Alamat disalin" : "Salin alamat"}
+            title={copied ? "Tersalin" : "Salin alamat"}
           >
-            {blockedDomain}
-          </h2>
+            {#if copied}
+              <Check size={17} aria-hidden="true" />
+              <span>Tersalin</span>
+            {:else}
+              <Copy size={17} aria-hidden="true" />
+              <span>Salin</span>
+            {/if}
+          </button>
         </div>
-        <p
-          class="text-(--text-muted) text-[15px] max-w-[600px] mx-auto m-0 md:max-w-none md:mx-0"
+      </div>
+
+      <div class="hero-actions">
+        <button
+          class="button-primary magnetic-button"
+          type="button"
+          onclick={() => history.back()}
+          onpointermove={moveMagnet}
+          onpointerleave={resetMagnet}
         >
-          Situs ini tidak dapat diakses karena terindikasi mengandung konten
-          yang melanggar peraturan perundang-undangan di Indonesia.
+          <ArrowLeft size={17} aria-hidden="true" />
+          <span>Kembali</span>
+        </button>
+        <a class="text-link" href="#dasar-hukum">
+          Pelajari kebijakan
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="hero-metadata">
+        <div class="time-stamp">
+          <Clock size={15} aria-hidden="true" />
+          <span>Waktu pemeriksaan</span>
+          <strong>{currentDate}</strong>
+        </div>
+        <span class="reference-code">MODE&nbsp; / &nbsp;SIMULASI</span>
+      </div>
+    </div>
+
+    <BrandSidebar />
+  </section>
+
+  <div class="assurance-strip" aria-label="Informasi layanan">
+    <span class="assurance-label">INFORMASI LAYANAN</span>
+    <span class="assurance-item"><i>01</i> Penyaringan konten</span>
+    <span class="assurance-item"><i>02</i> Dasar kebijakan terbuka</span>
+    <a class="assurance-link" href="https://aduankonten.id" target="_blank" rel="noopener noreferrer">
+      Kanal aduan <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  </div>
+
+  <section class="content-section" id="kategori" aria-labelledby="categories-title">
+    <div class="section-heading">
+      <div class="section-index">02 <span>/</span> KLASIFIKASI</div>
+      <div class="section-heading__body">
+        <h2 id="categories-title">Kategori konten<br />yang dapat dibatasi.</h2>
+        <p>
+          Sistem penyaringan mencakup beberapa klasifikasi. Daftar ini memberi konteks
+          umum dan tidak menyatakan alasan spesifik untuk alamat yang sedang dibuka.
         </p>
       </div>
+    </div>
+    <ViolationCategories />
+  </section>
 
-      <ViolationCategories />
-      <LegalBasis />
-
-      <div
-        class="flex flex-col items-center gap-[20px] mt-auto pt-[20px] border-t border-(--border)/50 md:flex-row md:justify-between"
-      >
-        <div
-          class="flex flex-col items-center text-[13px] text-(--text-muted) md:items-start"
-        >
-          <small>Waktu Pemblokiran:</small>
-          <span>{currentDate}</span>
-        </div>
-        <button
-          onclick={() => history.back()}
-          aria-label="Kembali ke halaman sebelumnya"
-          class="inline-flex items-center justify-center gap-[8px] bg-(--button-bg) text-(--button-text) px-[28px] py-[12px] pl-[20px] rounded-[100px] font-[600] text-[14px] border-none cursor-pointer transition-all duration-200 w-full hover:bg-(--button-hover-bg) hover:-translate-y-[1px] md:w-auto"
-        >
-          <ChevronLeft size={18} />
-          Kembali
-        </button>
+  <section class="content-section legal-section" id="dasar-hukum" aria-labelledby="legal-title">
+    <div class="section-heading">
+      <div class="section-index">03 <span>/</span> KEBIJAKAN</div>
+      <div class="section-heading__body">
+        <h2 id="legal-title">Landasan<br />pelaksanaan.</h2>
+        <p>
+          Ketentuan yang menjadi rujukan pengelolaan konten dan sistem elektronik
+          di Indonesia.
+        </p>
       </div>
+    </div>
+    <LegalBasis />
+  </section>
 
-      <AppFooter {currentYear} />
-    </main>
-  </div>
-</div>
+  <AppFooter {currentYear} />
+</main>
