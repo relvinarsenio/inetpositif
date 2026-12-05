@@ -13,7 +13,6 @@
   import AppFooter from "./lib/components/AppFooter.svelte";
 
   let currentDate = $state("");
-  let scrollbarCenterOffset = $state(0);
   let blockedDomain = $state("");
   let copied = $state(false);
   let pageReady = $state(false);
@@ -28,20 +27,6 @@
   const currentYear = new Date().getFullYear();
 
   onMount(() => {
-    const updateCenterOffset = () => {
-      const isCompactViewport = window.matchMedia("(max-width: 800px)").matches;
-      const reservedScrollbarWidth = Math.max(
-        0,
-        window.innerWidth - document.documentElement.clientWidth,
-      );
-      const offset = isCompactViewport ? reservedScrollbarWidth / 2 : 0;
-      scrollbarCenterOffset = offset;
-      document.documentElement.style.setProperty("--scrollbar-center-offset", offset + "px");
-    };
-
-    updateCenterOffset();
-    window.addEventListener("resize", updateCenterOffset, { passive: true });
-
     const params = new URLSearchParams(window.location.search);
     const siteUri = params.get("cf_site_uri");
 
@@ -116,7 +101,6 @@
     window.requestAnimationFrame(updateActiveSection);
 
     return () => {
-      window.removeEventListener("resize", updateCenterOffset);
       window.removeEventListener("scroll", handleScroll);
       disposed = true;
       if (entryTimer) window.clearTimeout(entryTimer);
@@ -176,7 +160,6 @@
 <header
   class:header-hidden={headerHidden}
   class="site-header"
-  style:translate={scrollbarCenterOffset + "px 0"}
   inert={!pageReady}
 >
   <a class="brand-lockup" href="#top" aria-label="Internet Positif, ke awal halaman">
@@ -203,7 +186,6 @@
   id="top"
   aria-busy={!pageReady}
   inert={!pageReady}
-  style:translate={scrollbarCenterOffset + "px 0"}
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
