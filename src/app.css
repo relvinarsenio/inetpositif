@@ -24,7 +24,6 @@
 }
 
 html {
-  scrollbar-gutter: stable both-edges;
   scroll-behavior: smooth;
   scroll-padding-top: 78px;
   background: var(--paper);
@@ -1408,7 +1407,7 @@ main {
 }
 
 @media (max-width: 800px) {
-  html { scroll-padding-top: 112px; }
+  html { scrollbar-gutter: stable both-edges; scroll-padding-top: 112px; }
   main { padding-top: 112px; }
 
   .site-header {
