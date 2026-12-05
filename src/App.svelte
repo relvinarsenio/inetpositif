@@ -13,6 +13,7 @@
   import AppFooter from "./lib/components/AppFooter.svelte";
 
   let currentDate = $state("");
+  let bodyCenterOffset = $state(0);
   let blockedDomain = $state("");
   let copied = $state(false);
   let pageReady = $state(false);
@@ -27,6 +28,18 @@
   const currentYear = new Date().getFullYear();
 
   onMount(() => {
+    const updateBodyCenterOffset = () => {
+      const isCompactViewport = window.matchMedia("(max-width: 800px)").matches;
+      const reservedScrollbarWidth = Math.max(
+        0,
+        window.innerWidth - document.documentElement.clientWidth,
+      );
+      bodyCenterOffset = isCompactViewport ? reservedScrollbarWidth / 2 : 0;
+    };
+
+    updateBodyCenterOffset();
+    window.addEventListener("resize", updateBodyCenterOffset, { passive: true });
+
     const params = new URLSearchParams(window.location.search);
     const siteUri = params.get("cf_site_uri");
 
@@ -101,6 +114,7 @@
     window.requestAnimationFrame(updateActiveSection);
 
     return () => {
+      window.removeEventListener("resize", updateBodyCenterOffset);
       window.removeEventListener("scroll", handleScroll);
       disposed = true;
       if (entryTimer) window.clearTimeout(entryTimer);
@@ -186,6 +200,7 @@
   id="top"
   aria-busy={!pageReady}
   inert={!pageReady}
+  style:--mobile-body-center-offset={bodyCenterOffset + "px"}
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
