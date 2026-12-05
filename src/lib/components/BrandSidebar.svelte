@@ -57,9 +57,9 @@
       <path class="network-gate__arm-highlight" d="M218 194H333" />
       <rect class="network-gate__arm-cap" x="337" y="192" width="9" height="12" rx="2" />
 
-      <path class="network-gate__svg-label" d="M30 245H69" />
+      <path class="network-gate__svg-rule" d="M30 245H69" />
       <text class="network-gate__svg-label" x="30" y="260">REQUEST / IN</text>
-      <path class="network-gate__svg-label network-gate__svg-label--right" d="M451 245H490" />
+      <path class="network-gate__svg-rule" d="M451 245H490" />
       <text class="network-gate__svg-label network-gate__svg-label--right" x="490" y="260">GATE / CLOSED</text>
       <text class="network-gate__floor-label" x="260" y="320">ACCESS LANE 01</text>
     </svg>
