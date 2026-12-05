@@ -553,109 +553,185 @@ main {
   fill: none;
   stroke: var(--ink);
   stroke-width: 1;
-  opacity: .035;
+  opacity: .045;
 }
 
-.network-gate__orbit {
-  fill: none;
+.network-gate__floor {
+  fill: url("#gate-floor");
   stroke: var(--line);
   stroke-width: 1;
+  opacity: .8;
 }
 
-.network-gate__orbit--outer {
-  stroke-dasharray: 1 7;
-  stroke-linecap: round;
-  opacity: .85;
+.network-gate__floor-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: .8;
+  opacity: .42;
 }
 
-.network-gate__orbit--middle { opacity: .62; }
-.network-gate__orbit--inner { opacity: .36; }
-
-.network-gate__trace {
+.network-gate__route {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.25;
 }
 
-.network-gate__trace--incoming {
-  stroke: var(--signal);
-  opacity: .48;
-}
-
-.network-gate__trace--primary {
-  stroke-width: 1.8;
-  opacity: .85;
-}
-
-.network-gate__trace--outbound {
-  stroke: var(--muted);
-  stroke-dasharray: 2 8;
-  opacity: .28;
-}
-
-.network-gate__portal {
-  fill: url("#gate-shell-fill");
-  stroke: var(--line);
-  stroke-width: 1.1;
-}
-
-.network-gate__portal-inner {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1;
-  opacity: .76;
-}
-
-.network-gate__aura { opacity: .9; }
-
-.network-gate__barrier-halo {
-  fill: var(--signal);
-  opacity: .12;
-  filter: blur(8px);
-}
-
-.network-gate__barrier {
-  fill: none;
+.network-gate__route--incoming {
   stroke: var(--signal);
   stroke-width: 2;
-  stroke-linecap: round;
+  opacity: .9;
 }
 
-.network-gate__barrier-cap {
-  fill: none;
-  stroke: var(--signal);
+.network-gate__route--outbound {
+  stroke: var(--muted);
   stroke-width: 1.5;
-  stroke-linecap: round;
+  stroke-dasharray: 3 8;
+  opacity: .4;
 }
 
-.network-gate__pulse {
+.network-gate__route-node {
+  fill: var(--signal);
+  stroke: var(--paper-bright);
+  stroke-width: 1.5;
+}
+
+.network-gate__route-node--out {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+
+.network-gate__packet {
+  fill: var(--signal);
+  stroke: var(--paper-bright);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px var(--signal));
+}
+
+.network-gate__shadow {
+  fill: var(--ink);
+  opacity: .09;
+}
+
+.network-gate__opening {
+  fill: url("#gate-opening");
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.network-gate__opening-detail {
   fill: none;
+  stroke: var(--line);
+  stroke-width: .8;
+  opacity: .54;
+}
+
+.network-gate__frame {
+  fill: url("#gate-metal");
+  stroke: var(--line);
+  stroke-width: 1.2;
+  stroke-linejoin: bevel;
+}
+
+.network-gate__frame-edge,
+.network-gate__frame-joint {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: .8;
+  opacity: .55;
+}
+
+.network-gate__frame-joint {
+  stroke: var(--signal);
+  opacity: .62;
+}
+
+.network-gate__sign {
+  fill: var(--ink);
+  stroke: var(--line);
+  stroke-width: .75;
+}
+
+.network-gate__sign-light {
+  fill: var(--signal);
+  filter: drop-shadow(0 0 3px var(--signal));
+}
+
+.network-gate__sign-label {
+  fill: var(--paper);
+  font-family: var(--mono);
+  font-size: 6.5px;
+  letter-spacing: 1px;
+}
+
+.network-gate__housing-shadow {
+  fill: var(--signal);
+  opacity: .16;
+  filter: blur(5px);
+}
+
+.network-gate__housing {
+  fill: var(--paper-bright);
   stroke: var(--signal);
   stroke-width: 1;
-  opacity: .58;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
-.network-gate__node {
-  fill: var(--paper);
+.network-gate__housing-detail {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.network-gate__housing-light {
+  fill: var(--signal);
+  filter: drop-shadow(0 0 3px var(--signal));
+}
+
+.network-gate__arm-shadow {
+  fill: var(--ink);
+  opacity: .2;
+}
+
+.network-gate__barrier-arm {
+  fill: url("#gate-stripes");
   stroke: var(--signal);
-  stroke-width: 1.5;
+  stroke-width: 1;
 }
 
-.network-gate__node--incoming { fill: var(--signal); }
-.network-gate__node--outbound { fill: var(--paper); opacity: .55; }
-.network-gate__node--edge { fill: var(--paper-bright); stroke: var(--line); }
+.network-gate__arm-highlight {
+  fill: none;
+  stroke: var(--paper-bright);
+  stroke-width: .8;
+  opacity: .78;
+}
+
+.network-gate__arm-cap {
+  fill: var(--signal);
+  stroke: var(--paper-bright);
+  stroke-width: .8;
+}
 
 .network-gate__svg-label {
   fill: var(--muted);
+  stroke: var(--line);
+  stroke-width: .8;
   font-family: var(--mono);
   font-size: 8px;
-  letter-spacing: 1.1px;
+  letter-spacing: 1px;
 }
 
-.network-gate__svg-label--right { text-anchor: end; }
+.network-gate__svg-label--right {
+  text-anchor: end;
+}
+
+.network-gate__floor-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 1.4px;
+  text-anchor: middle;
+  opacity: .72;
+}
 
 .network-gate__footer {
   justify-content: space-between;
@@ -1675,7 +1751,6 @@ main {
 
   .network-gate__code { color: #a0a59c; }
   .network-gate__grid { opacity: .055; }
-  .network-gate__node--edge { fill: #181c19; }
 
   .network-gate__state-mark {
     border-color: rgba(255, 107, 94, .34);
