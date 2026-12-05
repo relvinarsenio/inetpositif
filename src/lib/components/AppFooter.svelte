@@ -4,21 +4,22 @@
 
 <footer class="site-footer">
   <div class="footer-brand">
-    <span class="brand-mark" aria-hidden="true">T<span>+</span></span>
-    <span>
-      <strong>INTERNET POSITIF</strong>
-      <small>Simulasi halaman pemberitahuan akses</small>
-    </span>
+    <img
+      src="/favicon.svg"
+      alt="Logo Komdigi"
+      width="20"
+      height="20"
+      class="pointer-events-none select-none"
+      draggable="false"
+    />
+    <span>&copy; {currentYear} Kementerian Komunikasi dan Digital RI</span>
   </div>
 
-  <div class="footer-meta">
-    <nav aria-label="Sumber informasi terkait">
-      <a href="https://www.komdigi.go.id" target="_blank" rel="noopener noreferrer">Komdigi</a>
-      <a href="https://trustpositif.komdigi.go.id" target="_blank" rel="noopener noreferrer">Trust Positif</a>
-      <a href="https://aduankonten.id" target="_blank" rel="noopener noreferrer">Aduan Konten</a>
-    </nav>
-    <div class="footer-note">
-      © {currentYear} · Antarmuka simulasi edukatif, bukan laman resmi pemerintah.
-    </div>
-  </div>
+  <nav class="footer-links" aria-label="Tautan resmi pemerintah">
+    <a href="https://www.komdigi.go.id" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi situs resmi Komdigi">www.komdigi.go.id</a>
+    <span class="footer-separator">•</span>
+    <a href="https://trustpositif.komdigi.go.id" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi situs Internet Positif">Internet Positif</a>
+    <span class="footer-separator">•</span>
+    <a href="https://aduankonten.id" target="_blank" rel="noopener noreferrer" aria-label="Laporkan konten negatif di Aduan Konten">Aduan Konten</a>
+  </nav>
 </footer>
