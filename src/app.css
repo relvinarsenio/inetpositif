@@ -19,6 +19,11 @@
   box-sizing: border-box;
 }
 
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
@@ -466,7 +471,7 @@ main {
   background-size: 46px 46px;
   content: "";
   opacity: .7;
-  transform: translateY(calc(var(--scroll-progress) * -24px));
+  transform: translateY(var(--parallax-y, 0px));
 }
 
 .signal-panel::after {
@@ -514,7 +519,7 @@ main {
   width: min(100%, 590px);
   margin: auto;
   aspect-ratio: 1 / 1;
-  transform: translateY(calc(var(--scroll-progress) * -10px));
+  transform: translateY(var(--stage-y, 0px));
   will-change: transform;
 }
 
