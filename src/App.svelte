@@ -45,13 +45,28 @@
       timeStyle: "short",
     });
 
+    let disposed = false;
+    const revealPage = () => {
+      if (!disposed) pageReady = true;
+    };
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
-      pageReady = true;
+      revealPage();
     } else {
-      entryTimer = window.setTimeout(() => {
-        pageReady = true;
-      }, 380);
+      const faviconReady = new Promise((resolve) => {
+        const icon = new Image();
+        icon.onload = resolve;
+        icon.onerror = resolve;
+        icon.src = "/favicon.svg";
+        if (icon.complete) resolve();
+      });
+      const fontsReady = document.fonts?.ready ?? Promise.resolve();
+      entryTimer = window.setTimeout(revealPage, 900);
+      Promise.allSettled([fontsReady, faviconReady]).then(() => {
+        if (disposed) return;
+        if (entryTimer) window.clearTimeout(entryTimer);
+        entryTimer = window.setTimeout(revealPage, 160);
+      });
     }
 
     const updateActiveSection = () => {
@@ -76,10 +91,6 @@
           headerHidden = true;
         }
         updateActiveSection();
-        const progress = Math.min(y / Math.max(window.innerHeight, 1), 1);
-        document.documentElement.style.setProperty("--scroll-progress", String(progress));
-        document.documentElement.style.setProperty("--parallax-y", (progress * -24) + "px");
-        document.documentElement.style.setProperty("--stage-y", (progress * -10) + "px");
         lastScrollY = y;
         scrollFrame = 0;
       });
@@ -91,6 +102,7 @@
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      disposed = true;
       if (entryTimer) window.clearTimeout(entryTimer);
       if (copyTimer) window.clearTimeout(copyTimer);
       if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
@@ -112,7 +124,10 @@
   }
 
   function moveMagnet(event) {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - (bounds.left + bounds.width / 2)) * 0.12;
     const y = (event.clientY - (bounds.top + bounds.height / 2)) * 0.12;
@@ -135,14 +150,14 @@
 </svelte:head>
 
 {#if !pageReady}
-  <div class="entry-screen" aria-label="Menyiapkan halaman" transition:fade={{ duration: 240 }}>
+  <div class="entry-screen" role="status" aria-live="polite" aria-label="Menyiapkan halaman" transition:fade={{ duration: 240 }}>
     <img class="entry-mark" src="/favicon.svg" alt="" width="68" height="80" />
     <div class="entry-caption">TRUST+ / INTERFACE SIMULATION</div>
     <div class="entry-rule"><span></span></div>
   </div>
 {/if}
 
-<header class:header-hidden={headerHidden} class="site-header">
+<header class:header-hidden={headerHidden} class="site-header" inert={!pageReady}>
   <a class="brand-lockup" href="#top" aria-label="Internet Positif, ke awal halaman">
     <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" />
     <span class="brand-type">
@@ -163,7 +178,7 @@
   </a>
 </header>
 
-<main id="top">
+<main id="top" aria-busy={!pageReady} inert={!pageReady}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <div class="eyebrow">
