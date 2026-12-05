@@ -1257,7 +1257,7 @@ main {
   .panel-status strong { font-size: 12px; }
   .assurance-strip { padding: 17px 19px; }
   .assurance-item, .assurance-link { font-size: 8px; }
-  .content-section { padding: 72px 19px; scroll-margin-top: 108px; }
+  .content-section { padding: 72px 19px; }
   .section-heading { gap: 16px; margin-bottom: 32px; }
   .section-heading__body { grid-template-columns: 1fr; gap: 16px; }
   .section-heading h2 { font-size: clamp(42px, 11.8vw, 60px); }
