@@ -1412,6 +1412,10 @@ main {
     padding-top: 112px;
   }
 
+  main > * {
+    translate: var(--mobile-body-center-offset, 0px) 0;
+  }
+
   .site-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
