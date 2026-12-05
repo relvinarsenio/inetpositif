@@ -1038,6 +1038,15 @@ main {
   background: #23282e;
 }
 
+.legal-source-preview__loading-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.91 / 1;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .04), transparent 65%),
+    #1c2228;
+}
+
 .legal-source-preview__copy strong {
   display: -webkit-box;
   overflow: hidden;
