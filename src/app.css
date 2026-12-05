@@ -1410,11 +1410,9 @@ main {
   html { scroll-padding-top: 112px; }
   main {
     padding-top: 112px;
-    translate: var(--scrollbar-center-offset, 0px) 0;
   }
 
   .site-header {
-    translate: var(--scrollbar-center-offset, 0px) 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: 70px 42px;
